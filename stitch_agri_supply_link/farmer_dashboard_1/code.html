@@ -1,0 +1,348 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#2e150b",
+                    "tertiary-fixed": "#ffdea9",
+                    "outline-variant": "#c1c8c2",
+                    "on-secondary": "#ffffff",
+                    "on-tertiary-fixed": "#271900",
+                    "inverse-on-surface": "#f0f1f2",
+                    "primary-fixed-dim": "#95d4b3",
+                    "surface-dim": "#d9dadb",
+                    "on-primary-fixed-variant": "#0e5138",
+                    "surface-container-high": "#e7e8e9",
+                    "primary-fixed": "#b1f0ce",
+                    "secondary-fixed": "#ffdbcf",
+                    "on-tertiary-fixed-variant": "#5e4100",
+                    "on-background": "#191c1d",
+                    "on-tertiary": "#ffffff",
+                    "secondary": "#7a5649",
+                    "background": "#f8f9fa",
+                    "on-surface": "#191c1d",
+                    "surface": "#f8f9fa",
+                    "on-tertiary-container": "#d89b00",
+                    "surface-container-low": "#f3f4f5",
+                    "secondary-fixed-dim": "#ebbcac",
+                    "on-secondary-fixed-variant": "#603f33",
+                    "surface-container": "#edeeef",
+                    "primary": "#002d1c",
+                    "outline": "#717973",
+                    "tertiary": "#342300",
+                    "inverse-primary": "#95d4b3",
+                    "surface-container-highest": "#e1e3e4",
+                    "error": "#ba1a1a",
+                    "on-secondary-container": "#795548",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#fdcdbc",
+                    "tertiary-fixed-dim": "#ffba27",
+                    "surface-bright": "#f8f9fa",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-container": "#00452e",
+                    "surface-tint": "#2c694e",
+                    "tertiary-container": "#503700",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#76b394",
+                    "on-surface-variant": "#414844",
+                    "inverse-surface": "#2e3132",
+                    "on-primary-fixed": "#002114",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "1rem",
+                    "xl": "1.25rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed pb-24">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full flex justify-between items-center px-6 py-4 bg-emerald-50/80 dark:bg-emerald-950/80 backdrop-blur-md z-50 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-2">
+<span class="text-2xl font-black text-emerald-900 dark:text-emerald-50 italic" style="">o</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<nav class="flex gap-6">
+<a class="text-emerald-900 dark:text-emerald-50 font-bold font-manrope tracking-tight text-lg" href="#" style="">Home</a>
+<a class="text-emerald-700/70 dark:text-emerald-300/70 font-manrope tracking-tight text-lg hover:bg-emerald-100 dark:hover:bg-emerald-800 transition-colors px-2 rounded" href="#" style="">Cart</a>
+<a class="text-emerald-700/70 dark:text-emerald-300/70 font-manrope tracking-tight text-lg hover:bg-emerald-100 dark:hover:bg-emerald-800 transition-colors px-2 rounded" href="#" style="">Orders</a>
+<a class="text-emerald-700/70 dark:text-emerald-300/70 font-manrope tracking-tight text-lg hover:bg-emerald-100 dark:hover:bg-emerald-800 transition-colors px-2 rounded" href="#" style="">Profile</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1 bg-emerald-100/50 dark:bg-emerald-900/30 px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="location_on" style="">location_on</span>
+<span class="text-xs font-bold text-primary tracking-tight" style="">Karnal, HR</span>
+</div>
+<button class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container" style="">
+<img alt="User Profile" data-alt="close-up portrait of a smiling middle-aged farmer with sun-weathered skin wearing a clean plaid shirt against a soft bokeh greenery background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFZOzL3EiQ1f0rtdaVfYhwUOzyRwA2HFVjM4ne-8MahQ_uATNfRo4NR-fqPR8mR9ET37t2dlFgJJS66RtorQmMw1C2HTDSvE1UcuzvlVJE_ift12SGjMtE63b3eEbzLNV3wep0grdqCpOT8GU0HYiPJzCMSEUrQ5aq9cZB1JdSemT8pbc3PkwSeam_SYZIHloM1SmGxtY6rdJa8CqjXGkYKRnrgj7ZbOFK2zmdxCWb8upHml6xP8FL1d1lGGPMfGyGnkU924Z6uFPB" class="" style="">
+</button>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-7xl mx-auto">
+<!-- Hero Section: Geolocation Confirmation -->
+<section class="mb-10">
+<div class="relative overflow-hidden rounded-xl bg-primary-container p-8 text-on-primary-container min-h-[180px] flex flex-col justify-end">
+<div class="absolute top-0 right-0 w-1/2 h-full opacity-30">
+<img alt="Farm Background" class="w-full h-full object-cover" data-alt="lush green rice paddy fields at sunrise with golden mist floating over the water and vibrant emerald hues" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnFcf50Bp3DqM831fYzTduG1xOjOFZSxGMDnra5EBX5SG2pYguO9gVLUo_OXkjnGMlUMYU-nMn4D1lEuG-Rmpl6mCNAeSRgdXbuShx2m31yXg3EWycTRjmEenw8oXJ89tkt_VzRD9oFRiqD7_unVeooo7zX0Z80Z3tQ5bzDtaxt3A3zgQ2SBcZHkN0HeUfEBf1uKr8OD5xL5aKmMtrOB3Z8dZ940dvVs1aVJDll3Lo0CjOMg2e3-yXFGZxOv2NVorpnZlcIQG5RPkq" style="">
+<div class="absolute inset-0 bg-gradient-to-l from-transparent to-primary-container"></div>
+</div>
+<div class="relative z-10">
+<p class="text-sm font-semibold tracking-widest uppercase mb-1 opacity-80" style="">Location Verified</p>
+<h1 class="text-3xl font-extrabold leading-tight tracking-tighter mb-4 text-white" style="">Find nearest supplies in <span class="text-primary-fixed-dim" style="">Karnal Sector 12</span></h1>
+<div class="relative max-w-md">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-primary-container" data-icon="search" style="">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-white/10 backdrop-blur-md border-none rounded-full text-white placeholder:text-white/60 focus:ring-2 focus:ring-primary-fixed-dim" placeholder="Search for Urea, Seeds, or Tools..." type="text">
+</div>
+</div>
+</div>
+</section>
+<!-- Horizontal Category Scroller -->
+<section class="mb-10 -mx-6">
+<div class="flex items-center justify-between px-6 mb-4">
+<h2 class="text-xl font-bold tracking-tight text-on-surface" style="">Categories</h2>
+<button class="text-sm font-bold text-primary" style="">View All</button>
+</div>
+<div class="flex gap-4 overflow-x-auto px-6 hide-scrollbar">
+<div class="flex flex-col items-center gap-2 group shrink-0">
+<div class="w-20 h-20 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-sm group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white text-3xl" data-icon="water_drop" style="">water_drop</span>
+</div>
+<span class="text-xs font-bold uppercase tracking-widest" style="">Urea</span>
+</div>
+<div class="flex flex-col items-center gap-2 group shrink-0">
+<div class="w-20 h-20 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-sm group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white text-3xl" data-icon="potted_plant" style="">potted_plant</span>
+</div>
+<span class="text-xs font-bold uppercase tracking-widest" style="">DAP</span>
+</div>
+<div class="flex flex-col items-center gap-2 group shrink-0">
+<div class="w-20 h-20 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-sm group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white text-3xl" data-icon="bug_report" style="">bug_report</span>
+</div>
+<span class="text-xs font-bold uppercase tracking-widest" style="">Pesticides</span>
+</div>
+<div class="flex flex-col items-center gap-2 group shrink-0">
+<div class="w-20 h-20 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-sm group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white text-3xl" data-icon="grain" style="">grain</span>
+</div>
+<span class="text-xs font-bold uppercase tracking-widest" style="">Seeds</span>
+</div>
+<div class="flex flex-col items-center gap-2 group shrink-0">
+<div class="w-20 h-20 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-sm group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white text-3xl" data-icon="construction" style="">construction</span>
+</div>
+<span class="text-xs font-bold uppercase tracking-widest" style="">Tools</span>
+</div>
+</div>
+</section>
+<!-- Featured Section: Nearest Shops -->
+<section class="mb-10">
+<h2 class="text-xl font-bold tracking-tight mb-4 text-on-surface" style="">Nearest Shops</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Shop Card -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.02)] flex gap-4 items-center">
+<div class="w-24 h-24 rounded-lg overflow-hidden shrink-0">
+<img alt="Kisan Kendra" class="w-full h-full object-cover" data-alt="front of a rural hardware and agricultural supply store with neatly stacked sacks and tools in a bright outdoor setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7GCaHpRfXSMCj5dMrYMk1nL7qIRBIsZsrXyb9OnOmUtPVFRFTk-JIdHD0yGMAL96WW_1yrmGGNNB-X8ufz5ZLhlFfJ2Yp-N2silc3Bd45OLiJuINNOgawuE9Gls3GIq2Idr3a92iPNG2H53zjvsinySO1qIQ-NSarbWaAcgoYO-wk05ytHbuQteYtXU_fKNhoDGRy7YHmpgOH_F7sHXIjyfDDFeE0GfQ9JWo-8yom8dLbOUJEzXfYVOORC9q8UFiu9Um7x_bnNTUK" style="">
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-lg text-primary" style="">Kisan Seva Kendra</h3>
+<span class="bg-emerald-100 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-tighter" style="">Open</span>
+</div>
+<p class="text-sm text-on-surface-variant mb-2" style="">Fertilizers &amp; Pest Control Specialist</p>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-base" data-icon="distance" style="">distance</span>
+<span class="text-xs font-bold" style="">1.2 km away</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-tertiary-container text-base" data-icon="inventory_2" style="">inventory_2</span>
+<span class="text-xs font-bold text-on-tertiary-container" style="">In Stock</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Shop Card 2 -->
+<div class="bg-surface-container-lowest p-5 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.02)] flex gap-4 items-center">
+<div class="w-24 h-24 rounded-lg overflow-hidden shrink-0">
+<img alt="Agri Junction" class="w-full h-full object-cover" data-alt="interior of a modern agricultural seed store with organized wooden shelves and packaged organic seeds under warm industrial lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbpZpKAC1cMPNvHn0T0E6z0h8CyIRRskMYSFbfjzkJecKoblO4J8heiLWHa1MK4jiCiNr6tHomR-1GKziFVEceMIc9LTCRYCUAOCRUTfse91su8PR_Kzxu8JC0hxxOYlWmE6dfOiokBIb7-KUctw_0plinKQzNxFcKhAbvnwj9nQUlSNYCqcrR4BZGvenyobqAms0i9cVKLRcM3MzBrvHXFGKFbCUu_XfUlAh1jRaK0EfG7mJ9nEA3uEf018xHisuYykBGrZ1u944C" style="">
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<h3 class="font-bold text-lg text-primary" style="">Agri-Junction Store</h3>
+<span class="bg-emerald-100 text-primary text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-tighter" style="">Open</span>
+</div>
+<p class="text-sm text-on-surface-variant mb-2" style="">Hybrid Seeds &amp; Modern Equipment</p>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-secondary text-base" data-icon="distance" style="">distance</span>
+<span class="text-xs font-bold" style="">3.8 km away</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-error text-base" data-icon="inventory_2" style="">inventory_2</span>
+<span class="text-xs font-bold text-error" style="">Limited Stock</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Grid -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-bold tracking-tight text-on-surface" style="">Recommended for You</h2>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center" style="">
+<span class="material-symbols-outlined text-primary" data-icon="filter_list" style="">filter_list</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<!-- Product Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col group">
+<div class="aspect-square relative overflow-hidden bg-surface-container-low">
+<img alt="Urea Gold" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="close-up of a white woven sack of granular urea fertilizer with blue label text on a wooden pallet" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAU_WcpM1J5JHbpgV90kFJ4uf1VkMtahUvb984dtCPUdF7QB5u9_ccE97w-DS7Ox45q91njvNpBVWfnLp5iILAza6mLQbHxlPtuyNOdlUssj-DvafcftP0GkMRuoiLjW54coSbEELyNGAG8K4ypKaLh9825CU5uR25WpOPXJoF0QBAq9qzlPhfz1gOPyF0YPKdsYvGBROkRVbF-_Lg3LpFgLEjTfOdcdFHN7urD6_wkWiQnV1OLn9b5kIQJ-Y-orjQVBDIbBO3v71H0" style="">
+<div class="absolute top-2 right-2">
+<button class="w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-primary" style="">
+<span class="material-symbols-outlined text-lg" data-icon="favorite" style="">favorite</span>
+</button>
+</div>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1" style="">Fertilizer</span>
+<h3 class="font-bold text-primary text-sm leading-snug mb-2" style="">Urea Gold 45kg (High Efficiency)</h3>
+<div class="mt-auto">
+<p class="text-lg font-extrabold text-primary" style="">₹266.50</p>
+<p class="text-[10px] text-on-surface-variant mb-3" style="">Inclusive of all taxes</p>
+<button class="w-full py-2 bg-primary text-white rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2" style="">
+<span class="material-symbols-outlined text-sm" data-icon="add_shopping_cart" style="">add_shopping_cart</span>
+                                Add
+                            </button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col group">
+<div class="aspect-square relative overflow-hidden bg-surface-container-low">
+<img alt="Pesticide" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="industrial plastic bottle of agricultural pesticide with clear chemical safety labeling sitting on a rustic stone ledge" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcrm7dKMXC2YxSlqs85Pd8zZLa-PikVdwsBAi08k97YKChV8yy61EN2DBIyms2vMlyVJyKBMjRi3IHKT6rowpRHkYIAlmONDLb4-7NJcudiTI-2V34l0tuz-bnwcc60myCgmbFFFdaK7ErsMwNiPOWoFYYj2OZQGebtg7wozIFDZG0OYtCsKKC5bjbTTy6sRs7g8zfzcA9cdj50-3Y-hWbQkfBSfBhMBEzJ7I8R-bOfhsSel2huLctZP_v6a9teIfRRWNoksyZUFYv" style="">
+<div class="absolute top-2 right-2">
+<button class="w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-primary" style="">
+<span class="material-symbols-outlined text-lg" data-icon="favorite" style="">favorite</span>
+</button>
+</div>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1" style="">Crop Protection</span>
+<h3 class="font-bold text-primary text-sm leading-snug mb-2" style="">Imidacloprid 17.8% SL (500ml)</h3>
+<div class="mt-auto">
+<div class="flex items-baseline gap-2">
+<p class="text-lg font-extrabold text-primary" style="">₹540.00</p>
+<p class="text-xs text-on-surface-variant line-through" style="">₹620</p>
+</div>
+<p class="text-[10px] text-on-surface-variant mb-3" style="">Save 15% today</p>
+<button class="w-full py-2 bg-primary text-white rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2" style="">
+<span class="material-symbols-outlined text-sm" data-icon="add_shopping_cart" style="">add_shopping_cart</span>
+                                Add
+                            </button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col group">
+<div class="aspect-square relative overflow-hidden bg-surface-container-low">
+<img alt="Seeds" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="heaping piles of different varieties of rice and wheat seeds in shallow woven baskets at an open-air market" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtH8MQkivZVPiKNChTuIuadmwTwMAMwRylEXE2PsFJ331QEvYtuiEjDPc08w4ijBoZIozZG3R89PvebFsvgioIv1cV5vhtLGcKrbRNWiAZNUzXabI7OENJosB0c3jdAZzO2_bTt1fi506r0crEQzGQjnDVrwIpLx8TQrnVUafRyoaf1er479kzvCIwAUtgkrMCLggDJxnrIdjN8Aln0XAlIAkbZK-PDRIiy-tBp5bNLzuIxBA4ggNFS8UqNPL6md641-0-BzmtgD-s" style="">
+<div class="absolute top-2 right-2">
+<button class="w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-primary" style="">
+<span class="material-symbols-outlined text-lg" data-icon="favorite" style="">favorite</span>
+</button>
+</div>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1" style="">Seeds</span>
+<h3 class="font-bold text-primary text-sm leading-snug mb-2" style="">Hybrid Basmati Paddy Seeds (10kg)</h3>
+<div class="mt-auto">
+<p class="text-lg font-extrabold text-primary" style="">₹1,250.00</p>
+<p class="text-[10px] text-on-surface-variant mb-3" style="">High Yield Variety</p>
+<button class="w-full py-2 bg-primary text-white rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2" style="">
+<span class="material-symbols-outlined text-sm" data-icon="add_shopping_cart" style="">add_shopping_cart</span>
+                                Add
+                            </button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col group">
+<div class="aspect-square relative overflow-hidden bg-surface-container-low">
+<img alt="DAP" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="closeup of DAP granular fertilizer spread out on a flat surface showing dark gray spherical pellets with high resolution texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJsuYfolmrWhm_8w0AzAZ85pZehFTYnMIm9RvRYru64rDPkT3_uiz3_MmVK-LWQx-RJnA2X5zP_ZI8Rp7PSQPQty588hXT7bo8NgqdJ3mnuEDlrPbujlus7twVPmVUzAxkIoQtEVK7_p0ywPvgO6O9bMogPiIbNv6SMXW9YDoQ_EmWhhOHLEMRu9ITIyVN2q2g2c2NYLCAwN9KQfshadYh7hV7aufTNUh0aJdPUtYmNoOo6YWoUcG9CnJd7uPlI3Y9OJPNsYuv_CS4" style="">
+<div class="absolute top-2 right-2">
+<button class="w-8 h-8 rounded-full bg-white/80 backdrop-blur-sm flex items-center justify-center text-primary" style="">
+<span class="material-symbols-outlined text-lg" data-icon="favorite" style="">favorite</span>
+</button>
+</div>
+</div>
+<div class="p-4 flex flex-col flex-1">
+<span class="text-[10px] font-bold text-secondary uppercase tracking-widest mb-1" style="">Fertilizer</span>
+<h3 class="font-bold text-primary text-sm leading-snug mb-2" style="">IFFCO DAP (Di-Ammonium Phosphate) 50kg</h3>
+<div class="mt-auto">
+<p class="text-lg font-extrabold text-primary" style="">₹1,350.00</p>
+<p class="text-[10px] text-on-surface-variant mb-3" style="">Best for initial growth</p>
+<button class="w-full py-2 bg-primary text-white rounded-full text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2" style="">
+<span class="material-symbols-outlined text-sm" data-icon="add_shopping_cart" style="">add_shopping_cart</span>
+                                Add
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border-t border-emerald-100/10 shadow-[0_-8px_30px_rgb(0,0,0,0.04)] rounded-t-3xl md:hidden">
+<a class="flex flex-col items-center justify-center bg-emerald-900 dark:bg-emerald-500 text-white dark:text-emerald-950 rounded-full w-14 h-14 -mt-6 shadow-lg shadow-emerald-900/20 translate-y-[-2px] transition-transform duration-300 ease-out" href="#" style="">
+<span class="material-symbols-outlined" data-icon="home" style="">home</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider" style="">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 px-4 py-2 hover:text-emerald-700 dark:hover:text-emerald-300 transition-transform" href="#" style="">
+<span class="material-symbols-outlined" data-icon="shopping_cart" style="">shopping_cart</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider" style="">Cart</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 px-4 py-2 hover:text-emerald-700 dark:hover:text-emerald-300 transition-transform" href="#" style="">
+<span class="material-symbols-outlined" data-icon="receipt_long" style="">receipt_long</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider" style="">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 px-4 py-2 hover:text-emerald-700 dark:hover:text-emerald-300 transition-transform" href="#" style="">
+<span class="material-symbols-outlined" data-icon="person" style="">person</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider" style="">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Public+Sans:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#0e5138",
+                        "on-primary-fixed": "#002114",
+                        "tertiary-fixed": "#ffdea9",
+                        "on-primary-container": "#76b394",
+                        "secondary": "#7a5649",
+                        "primary-container": "#00452e",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#2e150b",
+                        "surface-dim": "#d9dadb",
+                        "tertiary": "#342300",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#603f33",
+                        "surface-variant": "#e1e3e4",
+                        "secondary-container": "#fdcdbc",
+                        "on-secondary-container": "#795548",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "tertiary-container": "#503700",
+                        "on-tertiary-container": "#d89b00",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-low": "#f3f4f5",
+                        "outline": "#717973",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e7e8e9",
+                        "on-secondary": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "inverse-on-surface": "#f0f1f2",
+                        "primary": "#002d1c",
+                        "on-tertiary-fixed-variant": "#5e4100",
+                        "inverse-primary": "#95d4b3",
+                        "surface-tint": "#2c694e",
+                        "primary-fixed-dim": "#95d4b3",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#ebbcac",
+                        "surface-bright": "#f8f9fa",
+                        "on-surface": "#191c1d",
+                        "surface": "#f8f9fa",
+                        "on-error": "#ffffff",
+                        "background": "#f8f9fa",
+                        "on-tertiary-fixed": "#271900",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#edeeef",
+                        "secondary-fixed": "#ffdbcf",
+                        "outline-variant": "#c1c8c2",
+                        "primary-fixed": "#b1f0ce",
+                        "on-surface-variant": "#414844",
+                        "tertiary-fixed-dim": "#ffba27"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-gray-900/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<nav class="flex justify-between items-center px-8 h-20 w-full max-w-screen-2xl mx-auto">
+<div class="text-2xl font-black text-emerald-900 dark:text-emerald-500 tracking-tighter">AgriSetu</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-gray-600 dark:text-gray-400 hover:text-emerald-800 transition-colors font-manrope tracking-tight font-bold" href="#">Marketplace</a>
+<a class="text-gray-600 dark:text-gray-400 hover:text-emerald-800 transition-colors font-manrope tracking-tight font-bold" href="#">Services</a>
+<a class="text-gray-600 dark:text-gray-400 hover:text-emerald-800 transition-colors font-manrope tracking-tight font-bold" href="#">Knowledge</a>
+<a class="text-emerald-900 dark:text-emerald-400 border-b-2 border-emerald-900 dark:border-emerald-400 pb-1 font-manrope tracking-tight font-bold" href="#">About Us</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2.5 rounded-full bg-primary text-on-primary font-manrope font-bold text-sm hover:opacity-90 transition-all scale-95 active:opacity-80">Sign In</button>
+</div>
+</nav>
+</header>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[819px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Farmer using smartphone" class="w-full h-full object-cover grayscale-[20%] contrast-[110%]" data-alt="Modern farmer in a sun-drenched field holding a smartphone, showcasing technology integrated with traditional agriculture, soft morning light, editorial style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWl148zyqa7lPIvBMEg_th7XoBc1rJbgUI27LciP3hYMk3RIKiaZy1M8AnJleKgHdtg0lbHIyVRWJ9RpcesguUkev1A6R6kPT9_pebfMxEOSzPfP96_lsbbmhZCQbiJqmFKVlJ5as1N-Mq78_YTfRBEE9VYoWVa3dEWX8YL1okVd3whfCj9fEp9ndFTn5Kgb-SnBitGumusFsiqEKWhvvL3qtGfVBt3y2EPDahXeQgpCzsAB90TSKjM4mccmnGe6npMDyno_Z2h6L4"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary/90 via-primary/40 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-screen-2xl mx-auto px-8 w-full">
+<div class="max-w-2xl">
+<span class="inline-block px-4 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold tracking-widest uppercase mb-6">Our Legacy</span>
+<h1 class="text-5xl md:text-7xl font-extrabold text-white leading-[1.1] tracking-tighter mb-8">
+                        Empowering the Hands that Feed the Nation
+                    </h1>
+<p class="text-lg text-white/80 font-body max-w-lg mb-10 leading-relaxed">
+                        AgriSetu is redefining the agricultural landscape by bridging the gap between traditional wisdom and modern digital precision.
+                    </p>
+<div class="flex gap-4">
+<button class="px-8 py-4 bg-white text-primary rounded-full font-bold hover:bg-surface-container-low transition-all">Explore Marketplace</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Our Mission & Story (Asymmetric Bento Grid) -->
+<section class="py-24 px-8 bg-surface">
+<div class="max-w-screen-2xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Mission -->
+<div class="md:col-span-7 p-12 bg-surface-container-low rounded-xl flex flex-col justify-center">
+<h2 class="text-3xl md:text-4xl font-black text-primary mb-6 tracking-tight">Our Mission</h2>
+<p class="text-xl text-on-surface-variant leading-relaxed font-body">
+                            We exist to democratize access to agricultural commerce. By connecting farmers directly with local shops and global buyers, we eliminate opaque middlemen, ensuring transparency, fair pricing, and logistical convenience for the backbone of our economy.
+                        </p>
+<div class="mt-8 flex items-center gap-4 text-primary font-bold">
+<span class="material-symbols-outlined">verified_user</span>
+<span>Guaranteed Fair Trade Standards</span>
+</div>
+</div>
+<!-- Story Image -->
+<div class="md:col-span-5 h-[400px] md:h-auto rounded-xl overflow-hidden shadow-sm">
+<img alt="Logistics and supply chain" class="w-full h-full object-cover" data-alt="Aerial view of organized agricultural containers and green fields, representing efficient logistics and distribution in rural areas" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzAUPajzu8QjZxr3r0hXosXJ81m3T7H3JMrq1yKSfGKwxpNzDfgbzphwuFz9TWDBfeg_rZ7Iws4hGJQRDJ8aw3j8b-6rtZrfEkakRScrghetMXxSJZbH4hsjVB7MaBIrAQjxMZQ314wojvF6SPMWz-a--Knc2cufxWsh0cKXDoMCQHfbcyIW2yw-Dy2S1bV6gF8ckIVqvhFkTMaFmtIu6Ug8IFcFzm0Vhf24NNJYgFR0azkZdkkBV9baMGfPuwc4vw-2d3ejQ2Bzn0"/>
+</div>
+<!-- Our Story -->
+<div class="md:col-span-12 p-12 bg-primary text-white rounded-xl relative overflow-hidden">
+<div class="relative z-10 grid md:grid-cols-2 gap-12 items-center">
+<div>
+<h2 class="text-3xl md:text-4xl font-black mb-6 tracking-tight">Our Story</h2>
+<p class="text-on-primary-container text-lg leading-relaxed mb-6">
+                                    AgriSetu was born in the heart of rural farmlands. Witnessing the struggle of small-scale farmers to transport their yields and access quality inputs, our founders realized that the problem wasn't production—it was connectivity. 
+                                </p>
+<p class="text-on-primary-container text-lg leading-relaxed">
+                                    What started as a simple logistics solution evolved into a comprehensive digital ecosystem that solves availability issues, provides real-time market data, and builds a sustainable future for rural communities.
+                                </p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-primary-container p-6 rounded-lg border border-white/10">
+<div class="text-4xl font-black mb-2">2018</div>
+<div class="text-sm opacity-60 uppercase tracking-widest">Founded</div>
+</div>
+<div class="bg-primary-container p-6 rounded-lg border border-white/10">
+<div class="text-4xl font-black mb-2">12k+</div>
+<div class="text-sm opacity-60 uppercase tracking-widest">Active Farmers</div>
+</div>
+</div>
+</div>
+<div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-emerald-800/20 to-transparent"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Core Values Section -->
+<section class="py-24 px-8 bg-surface-container-low">
+<div class="max-w-screen-2xl mx-auto text-center mb-16">
+<h2 class="text-4xl font-black text-primary mb-4 tracking-tighter">Rooted in Integrity</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto font-body">The principles that guide every transaction and interaction on our platform.</p>
+</div>
+<div class="max-w-screen-2xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+<!-- Trust -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-20 h-20 rounded-full bg-secondary-container flex items-center justify-center mb-6 transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-4xl text-on-secondary-container">handshake</span>
+</div>
+<h3 class="text-xl font-bold mb-4">Trust</h3>
+<p class="text-on-surface-variant font-body px-4">Building unbreakable bonds through radical transparency and verified partnerships at every step of the chain.</p>
+</div>
+<!-- Innovation -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-20 h-20 rounded-full bg-primary-container flex items-center justify-center mb-6 transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-4xl text-on-primary-container">lightbulb</span>
+</div>
+<h3 class="text-xl font-bold mb-4">Innovation</h3>
+<p class="text-on-surface-variant font-body px-4">Leveraging cutting-edge logistics and data science to simplify complex agricultural challenges for the modern era.</p>
+</div>
+<!-- Community -->
+<div class="flex flex-col items-center text-center group">
+<div class="w-20 h-20 rounded-full bg-tertiary-fixed flex items-center justify-center mb-6 transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-4xl text-on-tertiary-fixed-variant">groups</span>
+</div>
+<h3 class="text-xl font-bold mb-4">Community</h3>
+<p class="text-on-surface-variant font-body px-4">Growing together by reinvesting in local ecosystems and empowering the small businesses that sustain them.</p>
+</div>
+</div>
+</section>
+<!-- Our Impact Stats -->
+<section class="py-24 px-8 bg-surface overflow-hidden">
+<div class="max-w-screen-2xl mx-auto bg-primary-container rounded-3xl p-12 md:p-20 text-white relative">
+<div class="relative z-10">
+<h2 class="text-3xl md:text-5xl font-black mb-12 text-center tracking-tighter">Impact at Scale</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8">
+<div class="text-center border-r border-white/10 last:border-0">
+<div class="text-5xl font-black text-tertiary-fixed-dim mb-2">50k+</div>
+<div class="text-xs uppercase tracking-[0.2em] font-bold text-white/60">Tons of Produce</div>
+</div>
+<div class="text-center border-r border-white/10 last:border-0">
+<div class="text-5xl font-black text-tertiary-fixed-dim mb-2">2.5k</div>
+<div class="text-xs uppercase tracking-[0.2em] font-bold text-white/60">Local Shops</div>
+</div>
+<div class="text-center border-r border-white/10 last:border-0">
+<div class="text-5xl font-black text-tertiary-fixed-dim mb-2">18</div>
+<div class="text-xs uppercase tracking-[0.2em] font-bold text-white/60">States Reached</div>
+</div>
+<div class="text-center border-r border-white/10 last:border-0">
+<div class="text-5xl font-black text-tertiary-fixed-dim mb-2">35%</div>
+<div class="text-xs uppercase tracking-[0.2em] font-bold text-white/60">Income Growth</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-32 px-8 bg-surface-container-low text-center">
+<div class="max-w-3xl mx-auto">
+<h2 class="text-4xl md:text-6xl font-black text-primary mb-8 tracking-tighter leading-tight">Ready to transform the way we grow?</h2>
+<p class="text-xl text-on-surface-variant mb-12 font-body leading-relaxed">Join a community of thousands of farmers and vendors building a smarter, fairer marketplace for everyone.</p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-4">
+<button class="w-full md:w-auto px-10 py-5 bg-primary text-on-primary rounded-full font-bold text-lg hover:shadow-xl transition-all scale-100 hover:scale-105 active:scale-95">Join the Movement</button>
+<button class="w-full md:w-auto px-10 py-5 bg-white text-primary border border-outline-variant/30 rounded-full font-bold text-lg hover:bg-surface-container-high transition-all">Contact Partnerships</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-950">
+<div class="flex flex-col md:flex-row justify-between items-center py-12 px-8 w-full max-w-screen-2xl mx-auto gap-6">
+<div class="flex flex-col gap-2">
+<div class="font-bold text-lg text-emerald-900 dark:text-emerald-500 font-manrope">AgriSetu</div>
+<p class="font-manrope text-sm uppercase tracking-widest text-gray-500 dark:text-gray-500">© 2024 AgriSetu. Cultivating Digital Growth.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-manrope text-sm uppercase tracking-widest text-gray-500 dark:text-gray-500 hover:text-emerald-900 dark:hover:text-emerald-400 underline decoration-emerald-500/30 underline-offset-4 transition-opacity opacity-100 hover:opacity-80" href="#">Privacy Policy</a>
+<a class="font-manrope text-sm uppercase tracking-widest text-gray-500 dark:text-gray-500 hover:text-emerald-900 dark:hover:text-emerald-400 underline decoration-emerald-500/30 underline-offset-4 transition-opacity opacity-100 hover:opacity-80" href="#">Terms of Service</a>
+<a class="font-manrope text-sm uppercase tracking-widest text-gray-500 dark:text-gray-500 hover:text-emerald-900 dark:hover:text-emerald-400 underline decoration-emerald-500/30 underline-offset-4 transition-opacity opacity-100 hover:opacity-80" href="#">Contact Support</a>
+<a class="font-manrope text-sm uppercase tracking-widest text-gray-500 dark:text-gray-500 hover:text-emerald-900 dark:hover:text-emerald-400 underline decoration-emerald-500/30 underline-offset-4 transition-opacity opacity-100 hover:opacity-80" href="#">Sustainability Report</a>
+<a class="font-manrope text-sm uppercase tracking-widest text-gray-500 dark:text-gray-500 hover:text-emerald-900 dark:hover:text-emerald-400 underline decoration-emerald-500/30 underline-offset-4 transition-opacity opacity-100 hover:opacity-80" href="#">Press Kit</a>
+</div>
+</div>
+</footer>
+</body></html>

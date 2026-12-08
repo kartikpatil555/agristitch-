@@ -1,0 +1,78 @@
+# AgriSetu: Product Requirements & Architecture Document
+
+## 1. Project Overview
+AgriSetu is a hyper-local agricultural marketplace connecting farmers with nearby agri-input shops (fertilizers, pesticides, seeds). The core value proposition is convenience, price transparency, and efficient logistics for essential farming supplies.
+
+## 2. User Roles & Core Flows
+
+### A. Farmer
+*   **Onboarding:** Simple phone-based login/signup.
+*   **Discovery:** Search by product name (Urea, DAP, etc.) or category.
+*   **Smart Matching:** System automatically identifies the nearest shop carrying the *entire* selected cart to minimize split deliveries.
+*   **Order Management:** Track order status (Pending, Accepted, Out for Delivery, Delivered).
+*   **Geolocation:** Automatic location detection for precise shop matching.
+
+### B. Shopkeeper
+*   **Registration:** Shop details, location (map picker), and license/certification uploads.
+*   **Inventory Management:** Simple dashboard to toggle stock availability and update prices.
+*   **Order Fulfillment:** Receive real-time notifications for new orders, accept/reject, and trigger delivery updates.
+*   **Analytics:** Revenue tracking and product demand insights.
+
+## 3. Improved Architecture & Tech Stack
+
+### Frontend
+*   **Framework:** Modern Responsive HTML5/CSS3 with a mobile-first approach (as most farmers use smartphones).
+*   **State Management:** Vanilla JS or a lightweight framework for handling cart and user state.
+*   **Maps API:** Google Maps or Leaflet for shop location and distance calculation.
+
+### Backend (Firebase)
+*   **Authentication:** Firebase Auth (Phone/OTP is recommended for rural areas).
+*   **Database:** Firestore (NoSQL) for real-time updates.
+*   **Storage:** Firebase Storage for shop licenses and product images.
+*   **Functions:** Cloud Functions for automatic stock reduction logic and push notifications.
+
+## 4. Suggested Database Schema (Firestore)
+
+### `users` (Collection)
+*   `uid`: String
+*   `role`: "farmer" | "shopkeeper"
+*   `name`: String
+*   `phone`: String
+*   `location`: GeoPoint (lat/lng)
+
+### `shops` (Collection)
+*   `shopId`: String
+*   `ownerId`: String (ref: users)
+*   `shopName`: String
+*   `address`: String
+*   `location`: GeoPoint
+*   `inventory`: Array of Objects `{ productId, price, inStock (boolean/quantity) }`
+*   `rating`: Number
+
+### `products` (Collection - Master List)
+*   `productId`: String
+*   `name`: String
+*   `category`: "Fertilizer" | "Pesticide" | "Seeds"
+*   `unit`: "kg" | "liter" | "bag"
+
+### `orders` (Collection)
+*   `orderId`: String
+*   `farmerId`: String
+*   `shopId`: String
+*   `items`: Array of Objects
+*   `totalAmount`: Number
+*   `status`: "pending" | "accepted" | "out_for_delivery" | "delivered"
+*   `timestamp`: ServerTimestamp
+
+## 5. UI/UX Improvements for a Real Startup
+*   **Visual Design:** Use "Earth tones" (Greens, Browns, Yellows) to build trust with the agricultural community.
+*   **Accessibility:** Large touch targets, high-contrast text, and iconography that is easy to understand without heavy reading.
+*   **Multilingual Support:** Crucial for regional expansion.
+*   **Offline Support:** Basic caching for product lists in low-connectivity areas.
+
+## 6. Proposed Screen List
+1.  **Landing/Login Page:** Clear value prop and role selection.
+2.  **Farmer Dashboard:** Product categories, search, and "Nearest Shop" featured section.
+3.  **Product/Cart View:** Item selection and delivery address confirmation.
+4.  **Shopkeeper Dashboard:** Stock status toggles and "New Orders" alert.
+5.  **Order Tracking (Shared):** Real-time status updates for both roles.

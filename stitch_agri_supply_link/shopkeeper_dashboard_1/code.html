@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriSetu | Shopkeeper Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Public+Sans:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#fdcdbc",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "primary-container": "#00452e",
+                        "surface-container-highest": "#e1e3e4",
+                        "inverse-surface": "#2e3132",
+                        "background": "#f8f9fa",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffdea9",
+                        "primary": "#002d1c",
+                        "outline-variant": "#c1c8c2",
+                        "primary-fixed-dim": "#95d4b3",
+                        "on-primary-container": "#76b394",
+                        "inverse-primary": "#95d4b3",
+                        "secondary": "#7a5649",
+                        "on-tertiary-container": "#d89b00",
+                        "on-tertiary-fixed": "#271900",
+                        "on-error-container": "#93000a",
+                        "tertiary": "#342300",
+                        "surface-variant": "#e1e3e4",
+                        "outline": "#717973",
+                        "surface": "#f8f9fa",
+                        "on-surface": "#191c1d",
+                        "secondary-fixed": "#ffdbcf",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-surface-variant": "#414844",
+                        "on-primary-fixed": "#002114",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "on-secondary-container": "#795548",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#603f33",
+                        "primary-fixed": "#b1f0ce",
+                        "on-primary-fixed-variant": "#0e5138",
+                        "on-secondary-fixed": "#2e150b",
+                        "on-tertiary-fixed-variant": "#5e4100",
+                        "surface-container-low": "#f3f4f5",
+                        "secondary-fixed-dim": "#ebbcac",
+                        "tertiary-container": "#503700",
+                        "surface-tint": "#2c694e",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "surface-dim": "#d9dadb",
+                        "tertiary-fixed-dim": "#ffba27",
+                        "surface-container-high": "#e7e8e9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        h1, h2, h3, .brand { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased mb-24 md:mb-0">
+<!-- TopNavBar (Shared Component Execution) -->
+<header class="fixed top-0 left-0 w-full flex justify-between items-center px-6 py-4 bg-emerald-50/80 dark:bg-emerald-950/80 backdrop-blur-md z-50 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-6">
+<span class="text-2xl font-black text-emerald-900 dark:text-emerald-50 italic tracking-tight">AgriSetu</span>
+<nav class="hidden md:flex gap-8">
+<a class="text-emerald-900 dark:text-emerald-50 font-bold font-manrope tracking-tight text-lg" href="#">Home</a>
+<a class="text-emerald-700/70 dark:text-emerald-300/70 font-manrope tracking-tight text-lg hover:bg-emerald-100 dark:hover:bg-emerald-800 transition-colors px-3 py-1 rounded-lg" href="#">Inventory</a>
+<a class="text-emerald-700/70 dark:text-emerald-300/70 font-manrope tracking-tight text-lg hover:bg-emerald-100 dark:hover:bg-emerald-800 transition-colors px-3 py-1 rounded-lg" href="#">Orders</a>
+<a class="text-emerald-700/70 dark:text-emerald-300/70 font-manrope tracking-tight text-lg hover:bg-emerald-100 dark:hover:bg-emerald-800 transition-colors px-3 py-1 rounded-lg" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold text-emerald-900">Kisan Seva Kendra</p>
+<p class="text-xs text-on-surface-variant">Shop ID: #77291</p>
+</div>
+<button class="p-2 rounded-full hover:bg-emerald-100 dark:hover:bg-emerald-800 transition-colors">
+<span class="material-symbols-outlined text-emerald-900 dark:text-emerald-50">location_on</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Portrait of a professional store manager in a clean warehouse setting with natural side lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzY-y1KHwRw47q-8FcWgtXDK0YTqIZjyW_T0c6Edf9pL089eXw_edplcwE7xNtmRH0FSLNzhJGwsdCeOt6BxDHRuzu6HAY2CS7PdaUxnOhE5PQosARSHqMOFZyRzZqJfVVMaksKsIwhiQqbAhXh0uB9PySX2eOqpmEZBzyeebCSDHnaSjvrXFbBLp6E3BIjcEdM4aDFzHTGHbE_-ZD_XOpOlkIX0q40hBqcULgDsvHXJTtUg5Ai29GNfOgMm2e1IlipsI2ruzbUafK"/>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-12 px-4 md:px-8 max-w-7xl mx-auto space-y-12">
+<!-- Welcome Header (Editorial Style) -->
+<section class="asymmetric-layout py-8">
+<h1 class="text-4xl md:text-5xl font-extrabold tracking-tighter text-primary mb-2">Merchant Command</h1>
+<p class="text-on-surface-variant font-medium">Monitoring Kisan Seva Kendra | Tuesday, Oct 24</p>
+</section>
+<!-- Quick Stats (Bento Grid Style) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col justify-between min-h-[160px] shadow-sm transition-transform hover:scale-[1.01]">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary p-2 bg-primary-fixed rounded-lg">payments</span>
+<span class="text-xs font-bold text-emerald-600 bg-emerald-100 px-2 py-1 rounded-full">+12% vs yesterday</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-widest font-bold">Today's Revenue</p>
+<h3 class="text-3xl font-black text-primary">₹42,850</h3>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl flex flex-col justify-between min-h-[160px] shadow-sm transition-transform hover:scale-[1.01]">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-secondary p-2 bg-secondary-fixed rounded-lg">shopping_bag</span>
+<span class="text-xs font-bold text-on-surface-variant bg-surface-container-high px-2 py-1 rounded-full">18 Pending</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-widest font-bold">Total Orders</p>
+<h3 class="text-3xl font-black text-primary">124</h3>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl flex flex-col justify-between min-h-[160px] transition-transform hover:scale-[1.01]">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-error p-2 bg-error-container rounded-lg">warning</span>
+<span class="text-xs font-bold text-error bg-error-container px-2 py-1 rounded-full">Critical</span>
+</div>
+<div>
+<p class="text-label-md text-on-surface-variant uppercase tracking-widest font-bold">Low Stock Alerts</p>
+<h3 class="text-3xl font-black text-error">04 Products</h3>
+</div>
+</div>
+</section>
+<!-- Active Orders Section (Tactile Layering) -->
+<section>
+<div class="flex justify-between items-end mb-6">
+<h2 class="text-2xl font-bold tracking-tight text-primary">Active Flow</h2>
+<button class="text-sm font-bold text-on-primary-container hover:underline">View Dispatch Log</button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Order Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 flex flex-col md:flex-row gap-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 h-full w-1.5 bg-tertiary-fixed-dim"></div>
+<div class="flex-1 space-y-4">
+<div class="flex justify-between items-start">
+<div>
+<span class="bg-surface-container text-on-surface-variant text-[10px] font-black uppercase px-2 py-1 rounded">#ORD-9921</span>
+<h4 class="text-xl font-bold mt-1 text-primary">Rajesh Kumar</h4>
+</div>
+<span class="bg-primary-fixed text-on-primary-fixed-variant text-xs font-bold px-3 py-1 rounded-full">New</span>
+</div>
+<div class="text-sm text-on-surface-variant font-medium">
+<p>Items: 2x Urea (50kg), 1x NPK 19-19-19</p>
+<p class="text-primary font-bold mt-2">Total: ₹3,450.00</p>
+</div>
+<div class="flex gap-2 pt-2">
+<button class="flex-1 bg-primary text-on-primary py-3 rounded-full text-sm font-bold transition-transform active:scale-95">Accept Order</button>
+<button class="px-4 py-3 rounded-full border-2 border-outline-variant text-on-surface-variant text-sm font-bold hover:bg-surface-container transition-colors">Decline</button>
+</div>
+</div>
+</div>
+<!-- Order Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-6 flex flex-col md:flex-row gap-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 h-full w-1.5 bg-primary"></div>
+<div class="flex-1 space-y-4">
+<div class="flex justify-between items-start">
+<div>
+<span class="bg-surface-container text-on-surface-variant text-[10px] font-black uppercase px-2 py-1 rounded">#ORD-9918</span>
+<h4 class="text-xl font-bold mt-1 text-primary">Suresh Deshmukh</h4>
+</div>
+<span class="bg-secondary-container text-on-secondary-container text-xs font-bold px-3 py-1 rounded-full">Preparing</span>
+</div>
+<div class="text-sm text-on-surface-variant font-medium">
+<p>Items: 5x DAP Fertilisers, 2x Zinc Sulphate</p>
+<p class="text-primary font-bold mt-2">Total: ₹12,800.00</p>
+</div>
+<div class="flex gap-2 pt-2">
+<button class="w-full bg-primary-container text-on-primary-container py-3 rounded-full text-sm font-bold flex items-center justify-center gap-2 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-sm">local_shipping</span>
+                                Mark as Out for Delivery
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Inventory Management (Editorial List) -->
+<section class="bg-surface-container-low rounded-3xl p-8">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+<div>
+<h2 class="text-3xl font-black tracking-tighter text-primary">Stock Inventory</h2>
+<p class="text-on-surface-variant">Real-time supply monitoring and pricing</p>
+</div>
+<div class="flex gap-2 w-full md:w-auto">
+<div class="relative flex-1 md:w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-lowest border-none rounded-xl text-sm focus:ring-2 focus:ring-primary" placeholder="Search products..." type="text"/>
+</div>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-xl font-bold text-sm">Add Product</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-separate border-spacing-y-3">
+<thead>
+<tr class="text-on-surface-variant text-[11px] font-black uppercase tracking-widest px-4">
+<th class="pb-2 pl-4">Product Detail</th>
+<th class="pb-2">SKU</th>
+<th class="pb-2">Current Price</th>
+<th class="pb-2">Stock Level</th>
+<th class="pb-2">Availability</th>
+<th class="pb-2 text-right pr-4">Actions</th>
+</tr>
+</thead>
+<tbody class="text-sm font-medium">
+<!-- Row 1 -->
+<tr class="bg-surface-container-lowest rounded-2xl group transition-all hover:shadow-md">
+<td class="py-5 pl-4 rounded-l-2xl">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up of white urea fertilizer granules in a professional agricultural packaging" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbJAl4ZvlOkizb7HjoFi6TKB0q4gs0Ppu-9pxHMPN_L-i1Of54TLMYiftsUcKwvii9tur3alNJfqsZ-2_D7sO_h9rMy5PkH4Xvkoy7hnXsqPAVocWNLvKJm_R9hO4A1LNUjSCWX_zJB8spfx_x7XvwU-wDPfo9kudNsXY7ZrPnTijebLWOslBluPPwjfdZSJS3lz7R5oSd7Is_3ZvfZI87GuZ8QHgGDA7qNhV65a61TWVfMRMxiTUAYahSDKCax5T4QmBUw2Jr14J7"/>
+</div>
+<div>
+<p class="font-bold text-primary">Urea Fertilizer</p>
+<p class="text-xs text-on-surface-variant">IFFCO 45kg Bag</p>
+</div>
+</div>
+</td>
+<td><span class="text-xs bg-surface-container-low px-2 py-1 rounded">FERT-442</span></td>
+<td class="font-black">₹266.50</td>
+<td>
+<div class="w-24 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%]"></div>
+</div>
+<p class="text-[10px] mt-1 text-on-surface-variant">850 Bags left</p>
+</td>
+<td>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="text-right pr-4 rounded-r-2xl">
+<button class="p-2 hover:bg-surface-container-high rounded-lg transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">edit</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-lowest rounded-2xl group transition-all hover:shadow-md">
+<td class="py-5 pl-4 rounded-l-2xl">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="High quality granular DAP phosphate fertilizer in a sack with earthy tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLlCBXWhumcyziUKomxU5LjFJUy5dcnY48alqh6YkWAKFeVk1GCfwUIWzhjNYpSFzAMGScb-WcUGa5_4I3GoYKw-9U9thUlJSrszmacy2EZIOuK4aVeBBCjwdmg2_9xSRPlEqcnszUiLYDAeWDmVsvsZiyom4NSzYfroZzv7Q91fwDceoq9yJcm-LLAdB8FVtRimT08APJp0XywdMZRed17wSw7UO_UXUwnrvqtd96tQobYZXPnyojsnkobwgfGwxoIo_tiTHZtYEy"/>
+</div>
+<div>
+<p class="font-bold text-primary">DAP (Di-Ammonium Phosphate)</p>
+<p class="text-xs text-on-surface-variant">Grade 18-46-0</p>
+</div>
+</div>
+</td>
+<td><span class="text-xs bg-surface-container-low px-2 py-1 rounded">FERT-109</span></td>
+<td class="font-black text-error">₹1,350.00</td>
+<td>
+<div class="w-24 bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-error h-full w-[12%]"></div>
+</div>
+<p class="text-[10px] mt-1 text-error font-bold">12 Bags left (Low)</p>
+</td>
+<td>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="text-right pr-4 rounded-r-2xl">
+<button class="p-2 hover:bg-surface-container-high rounded-lg transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">edit</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Shared Component Execution - Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border-t border-emerald-100/10 shadow-[0_-8px_30px_rgb(0,0,0,0.04)] rounded-t-3xl">
+<div class="flex flex-col items-center justify-center bg-emerald-900 dark:bg-emerald-500 text-white dark:text-emerald-950 rounded-full w-14 h-14 -mt-6 shadow-lg shadow-emerald-900/20 active:translate-y-[-2px] transition-transform duration-300 ease-out">
+<span class="material-symbols-outlined">home</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 px-4 py-2 hover:text-emerald-700 dark:hover:text-emerald-300">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider">Cart</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 px-4 py-2 hover:text-emerald-700 dark:hover:text-emerald-300">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider">Orders</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-500 dark:text-zinc-400 px-4 py-2 hover:text-emerald-700 dark:hover:text-emerald-300">
+<span class="material-symbols-outlined">person</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider">Profile</span>
+</div>
+</nav>
+</body></html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shop Registration - Terra Marketplace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700;800&amp;family=Public+Sans:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#271900",
+                        "on-primary-fixed": "#002114",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#0e5138",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary-fixed-variant": "#5e4100",
+                        "primary-container": "#00452e",
+                        "inverse-surface": "#2e3132",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e1e3e4",
+                        "tertiary": "#342300",
+                        "surface-tint": "#2c694e",
+                        "on-tertiary-container": "#d89b00",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f3f4f5",
+                        "inverse-primary": "#95d4b3",
+                        "secondary-fixed": "#ffdbcf",
+                        "on-primary-container": "#76b394",
+                        "on-surface": "#191c1d",
+                        "outline-variant": "#c1c8c2",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "primary-fixed": "#b1f0ce",
+                        "outline": "#717973",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9fa",
+                        "surface": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "tertiary-container": "#503700",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdea9",
+                        "on-secondary-fixed-variant": "#603f33",
+                        "secondary-container": "#fdcdbc",
+                        "primary": "#002d1c",
+                        "primary-fixed-dim": "#95d4b3",
+                        "tertiary-fixed-dim": "#ffba27",
+                        "surface-variant": "#e1e3e4",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary-fixed": "#2e150b",
+                        "on-secondary-container": "#795548",
+                        "on-surface-variant": "#414844",
+                        "inverse-on-surface": "#f0f1f2",
+                        "error": "#ba1a1a",
+                        "surface-container": "#edeeef",
+                        "secondary-fixed-dim": "#ebbcac",
+                        "secondary": "#7a5649"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        .font-headline { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-emerald-950/80 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.06)]">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="text-xl font-black text-emerald-900 dark:text-emerald-50 font-['Manrope'] tracking-tight">Terra Marketplace</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-emerald-700/60 hover:bg-emerald-50/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<button class="p-2 text-emerald-700/60 hover:bg-emerald-50/50 transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</nav>
+<div class="flex pt-16 min-h-screen">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col h-[calc(100vh-64px)] w-64 p-4 gap-2 bg-slate-50 dark:bg-slate-900 fixed left-0 overflow-y-auto">
+<div class="mb-8 px-3">
+<div class="font-['Manrope'] font-extrabold text-emerald-800 text-lg">Shop Setup</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Terra Digital Agrarian</div>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 p-3 hover:text-emerald-700 dark:hover:text-emerald-200 transition-all cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span class="font-['Public_Sans'] text-sm">Business Info</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 p-3 hover:text-emerald-700 dark:hover:text-emerald-200 transition-all cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+<span class="font-['Public_Sans'] text-sm">Licenses</span>
+</a>
+<a class="flex items-center gap-3 bg-white dark:bg-emerald-900 text-emerald-900 dark:text-emerald-50 rounded-lg p-3 shadow-sm font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="distance" style="font-variation-settings: 'FILL' 1;">distance</span>
+<span class="font-['Public_Sans'] text-sm">Location</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 dark:text-slate-400 p-3 hover:text-emerald-700 dark:hover:text-emerald-200 transition-all cursor-pointer active:opacity-80" href="#">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+<span class="font-['Public_Sans'] text-sm">Review</span>
+</a>
+</div>
+<div class="mt-auto p-4 bg-emerald-50/50 dark:bg-emerald-900/20 rounded-xl">
+<img alt="Merchant Profile Placeholder" class="w-12 h-12 rounded-full border-2 border-white mb-3 object-cover shadow-sm" data-alt="Portrait of a modern farmer with a tablet standing in a sustainable greenhouse with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU3_KwfyW1RaHxyzdtu0NdPObNw91Uu2wRSgNdda2TR_XRFuTpH4P4DFer4h7P0OLRzfuzBaQbocVe9OmNGMBP3jjBWetwRddhq3vasxQPl2y6Kx9docSGFPprEPAZs8CqnXbML3RhYGN7D05O1NtAiBhtRei0ErQ7SjVTlAjMLFswrF_LjKMBHVEfCRW8o-xvyLfJf4dsVTECAvHtQdFCA6Gxvaks8FUw7RnGmdhCapznjIPkrNdOxKzLTIg-lKpMZs-SHU9qO5yp"/>
+<p class="text-xs font-semibold text-emerald-900">Need help?</p>
+<p class="text-[10px] text-emerald-700/70">Our support team is here for your growth.</p>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 md:ml-64 p-6 lg:p-12 mb-20 md:mb-0">
+<div class="max-w-5xl mx-auto">
+<header class="mb-10">
+<h1 class="text-4xl font-headline font-extrabold text-on-surface tracking-tight mb-2">Pin Your Presence</h1>
+<p class="text-on-surface-variant max-w-xl">Accurate location mapping ensures your agrarian products reach the right local markets efficiently. Set your shop's heartbeat on the map.</p>
+</header>
+<!-- Onboarding Content: Location Selection -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Map Interaction -->
+<div class="lg:col-span-7 space-y-6">
+<div class="relative bg-surface-container-low rounded-xl overflow-hidden shadow-sm aspect-video lg:aspect-auto lg:h-[500px]">
+<!-- Mock Map Visual -->
+<div class="absolute inset-0 bg-emerald-50">
+<img class="w-full h-full object-cover opacity-60 grayscale hover:grayscale-0 transition-all duration-700" data-alt="minimalist topographic map of a rural agricultural area with soft green and beige tones representing fields and roads" data-location="rural geography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5ABP6p1KURlmjx01uaswO6KMOqSOBsAbM8RwIve5gmXtXpynRHmW7w3vD850rlhoydev6tsRZNStEQyqUf6ZQAmkLr1DMYvpiKH_-JNDdQzmkgKyHCxbHVMJektmK-KQ46s9ZXOvnfpjCFUBqJC2n7yE0GC348EroWPir-v9WDkS1VJzisaoZx8dqD_8Cvz_q0j96y-rrnCn24kA75d_FDyKG5V2_xZRpEc98Y2Y3_kGOnB2v0JibFMY2LuG0HLr2tPcIho9IjFVM"/>
+<!-- Search Overlay -->
+<div class="absolute top-4 left-4 right-4 z-10">
+<div class="flex items-center bg-white/90 backdrop-blur-md rounded-full px-4 py-3 shadow-lg">
+<span class="material-symbols-outlined text-emerald-800 mr-2" data-icon="search">search</span>
+<input class="w-full bg-transparent border-none focus:ring-0 text-sm placeholder:text-slate-400 font-medium" placeholder="Search village, town, or landmark..." type="text"/>
+<button class="bg-primary text-white rounded-full p-2 hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="my_location">my_location</span>
+</button>
+</div>
+</div>
+<!-- Pin Drop Indicator -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="relative -mt-12 group">
+<div class="absolute -inset-4 bg-emerald-500/20 rounded-full animate-ping"></div>
+<span class="material-symbols-outlined text-primary text-5xl drop-shadow-xl select-none" data-icon="location_on" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<div class="absolute top-12 left-1/2 -translate-x-1/2 bg-primary text-white text-[10px] py-1 px-3 rounded-full whitespace-nowrap shadow-md opacity-0 group-hover:opacity-100 transition-opacity">Exact Location Selected</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-primary-container/10 p-4 rounded-lg flex items-start gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="info">info</span>
+<p class="text-sm text-primary leading-relaxed">
+<strong>Precision Matters:</strong> Geolocation helps calculate shipping routes and connects you with nearby logistics partners.
+                            </p>
+</div>
+</div>
+<!-- Right Column: Form Data -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/15">
+<h3 class="text-lg font-headline font-bold text-emerald-900 mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="edit_location">edit_location</span>
+                            Manual Address Details
+                        </h3>
+<div class="space-y-5">
+<div class="group">
+<label class="block text-xs font-bold text-on-surface-variant mb-2 uppercase tracking-wider">State / Province</label>
+<select class="w-full bg-surface-container-high border-none rounded-lg p-4 text-sm focus:ring-2 focus:ring-primary transition-all appearance-none cursor-pointer">
+<option>Select Region</option>
+<option>Karnataka</option>
+<option>Maharashtra</option>
+<option>Punjab</option>
+</select>
+</div>
+<div class="group">
+<label class="block text-xs font-bold text-on-surface-variant mb-2 uppercase tracking-wider">District / Locality</label>
+<input class="w-full bg-surface-container-high border-none rounded-lg p-4 text-sm focus:ring-2 focus:ring-primary transition-all" placeholder="e.g. Belgaum Central" type="text"/>
+</div>
+<div class="group">
+<label class="block text-xs font-bold text-on-surface-variant mb-2 uppercase tracking-wider">Street &amp; Shop Number</label>
+<textarea class="w-full bg-surface-container-high border-none rounded-lg p-4 text-sm focus:ring-2 focus:ring-primary transition-all resize-none" placeholder="Block 4, Market Yard Road..." rows="2"></textarea>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-bold text-on-surface-variant mb-2 uppercase tracking-wider">PIN / Zip Code</label>
+<input class="w-full bg-surface-container-high border-none rounded-lg p-4 text-sm focus:ring-2 focus:ring-primary transition-all" placeholder="560001" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-on-surface-variant mb-2 uppercase tracking-wider">Landmark</label>
+<input class="w-full bg-surface-container-high border-none rounded-lg p-4 text-sm focus:ring-2 focus:ring-primary transition-all" placeholder="Near Old Mill" type="text"/>
+</div>
+</div>
+<div class="pt-6 border-t border-outline-variant/10">
+<button class="w-full bg-primary text-on-primary font-headline font-bold py-4 rounded-full shadow-lg hover:translate-y-[-2px] active:translate-y-[1px] transition-all flex justify-center items-center gap-2 group">
+                                    Confirm Location &amp; Continue
+                                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<p class="text-[10px] text-center text-on-surface-variant mt-4 font-medium uppercase tracking-tight">Step 3 of 4: Setup Security Next</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg rounded-t-2xl shadow-[0_-4px_24px_rgba(0,0,0,0.04)] z-50 border-t border-emerald-100/20">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined" data-icon="edit_note">edit_note</span>
+<span class="font-['Public_Sans'] text-[10px] uppercase tracking-widest font-bold">Info</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span class="font-['Public_Sans'] text-[10px] uppercase tracking-widest font-bold">Legal</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-emerald-900 dark:bg-emerald-100 text-white dark:text-emerald-900 rounded-full w-12 h-12 mb-1 scale-110">
+<span class="material-symbols-outlined" data-icon="map" style="font-variation-settings: 'FILL' 1;">map</span>
+<span class="font-['Public_Sans'] text-[8px] uppercase font-bold mt-[-4px]">Map</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+<span class="font-['Public_Sans'] text-[10px] uppercase tracking-widest font-bold">Finish</span>
+</div>
+</nav>
+</body></html>

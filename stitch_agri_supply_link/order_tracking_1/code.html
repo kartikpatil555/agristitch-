@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Track Your Order - AgriSetu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Public_Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f8f9fa",
+                        "inverse-surface": "#2e3132",
+                        "tertiary-fixed": "#ffdea9",
+                        "on-tertiary-fixed": "#271900",
+                        "secondary-fixed-dim": "#ebbcac",
+                        "outline": "#717973",
+                        "tertiary-fixed-dim": "#ffba27",
+                        "on-primary-fixed": "#002114",
+                        "error-container": "#ffdad6",
+                        "surface-container-high": "#e7e8e9",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "on-surface": "#191c1d",
+                        "background": "#f8f9fa",
+                        "tertiary-container": "#503700",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#002d1c",
+                        "primary-container": "#00452e",
+                        "surface-dim": "#d9dadb",
+                        "tertiary": "#342300",
+                        "on-background": "#191c1d",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary-fixed": "#ffdbcf",
+                        "inverse-primary": "#95d4b3",
+                        "surface-tint": "#2c694e",
+                        "surface-container": "#edeeef",
+                        "primary-fixed-dim": "#95d4b3",
+                        "on-primary-fixed-variant": "#0e5138",
+                        "primary-fixed": "#b1f0ce",
+                        "on-tertiary-container": "#d89b00",
+                        "outline-variant": "#c1c8c2",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary-container": "#76b394",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#414844",
+                        "on-secondary-fixed": "#2e150b",
+                        "surface-variant": "#e1e3e4",
+                        "on-primary": "#ffffff",
+                        "secondary": "#7a5649",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#795548",
+                        "secondary-container": "#fdcdbc",
+                        "on-tertiary-fixed-variant": "#5e4100",
+                        "on-secondary-fixed-variant": "#603f33",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f0f1f2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopNavBar Logic -->
+<nav class="bg-stone-50/80 dark:bg-stone-900/80 backdrop-blur-xl fixed top-0 w-full z-50 shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center h-16 px-6 max-w-7xl mx-auto">
+<div class="text-xl font-bold tracking-tighter text-emerald-900 dark:text-emerald-50">The Digital Agrarian</div>
+<div class="hidden md:flex space-x-8 items-center">
+<a class="text-stone-500 dark:text-stone-400 hover:text-emerald-800 dark:hover:text-emerald-200 transition-colors font-['Manrope'] tracking-tight" href="#">Market</a>
+<a class="text-stone-500 dark:text-stone-400 hover:text-emerald-800 dark:hover:text-emerald-200 transition-colors font-['Manrope'] tracking-tight" href="#">Inventory</a>
+<a class="text-emerald-900 dark:text-emerald-50 border-b-2 border-emerald-900 dark:border-emerald-50 pb-1 font-['Manrope'] tracking-tight" href="#">Orders</a>
+<a class="text-stone-500 dark:text-stone-400 hover:text-emerald-800 dark:hover:text-emerald-200 transition-colors font-['Manrope'] tracking-tight" href="#">Community</a>
+</div>
+<div class="flex items-center space-x-4">
+<button class="material-symbols-outlined p-2 hover:bg-stone-100/50 dark:hover:bg-stone-800/50 rounded-lg transition-all active:scale-95 duration-200 ease-in-out">notifications</button>
+<button class="material-symbols-outlined p-2 hover:bg-stone-100/50 dark:hover:bg-stone-800/50 rounded-lg transition-all active:scale-95 duration-200 ease-in-out">account_circle</button>
+</div>
+</div>
+<div class="bg-stone-200/50 dark:bg-stone-800/50 h-[1px]"></div>
+</nav>
+<main class="max-w-7xl mx-auto px-6 pt-24 space-y-8">
+<!-- Header Section -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div class="space-y-1">
+<h1 class="text-4xl font-extrabold tracking-tight text-primary">Track Your Order</h1>
+<p class="text-on-surface-variant font-medium">Order ID: <span class="text-primary">#ORD-9921</span></p>
+</div>
+<div class="flex items-center bg-secondary-container text-on-secondary-container px-6 py-3 rounded-full font-bold">
+<span class="material-symbols-outlined mr-2" style="font-variation-settings: 'FILL' 1;">schedule</span>
+                Est. Delivery: 45 - 60 mins
+            </div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Map & Status -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Map View Card -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_-4px_24px_0_rgba(0,0,0,0.04)] relative">
+<div class="h-[400px] w-full bg-surface-container-high">
+<img class="w-full h-full object-cover grayscale-[0.2] contrast-[1.1]" data-alt="Detailed map view of a rural landscape with agricultural fields and a highlighted delivery route line in emerald green" data-location="Rural Maharashtra, India" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKR2iQd424ApUsdwQHjxbX-69RMcpjbcnptU_qXR6qvgIcJkkhA9UKw3grtBh_4zS1CZA20NhygrGy57q2ybJ5WX6bwtvfn5JJWZQMdzG9TJrPskMnnT7xNxb_1s-Pypp61Lupr-hHNhm1IQ2ZRUvY0vwJgWQjB0uy8DvKsHX60D4bM2rs66Blt3hBp2abZpZzCGFyg6_RWxGfuwlIhhtNWTOOeE3wifYqRUQPD7tGhWSxcp1Ra1I14Zxx_CwkO-jZW_bbDrF0wlkx"/>
+</div>
+<!-- Map Overlays -->
+<div class="absolute bottom-6 left-6 right-6">
+<div class="bg-surface/90 backdrop-blur-md p-4 rounded-xl flex items-center justify-between border border-outline-variant/15">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-lg">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-surface-variant uppercase tracking-wider">Currently At</p>
+<p class="text-lg font-bold text-primary">NH-48 Bypass, Near Phaltan</p>
+</div>
+</div>
+<div class="hidden sm:block">
+<span class="text-primary font-black text-2xl">2.4 km</span>
+<span class="text-on-surface-variant text-sm block font-medium">Remaining</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Status Timeline Bento Grid -->
+<div class="bg-surface-container-low rounded-xl p-8 border border-outline-variant/15">
+<h2 class="text-xl font-bold mb-8 text-primary">Delivery Progress</h2>
+<div class="relative flex flex-col md:flex-row justify-between gap-8 md:gap-4">
+<!-- Connecting Line -->
+<div class="absolute left-4 top-0 bottom-0 w-[2px] bg-outline-variant/30 md:left-0 md:right-0 md:top-4 md:h-[2px] md:w-full"></div>
+<!-- Timeline Items -->
+<div class="relative z-10 flex items-start md:flex-col md:items-center gap-4 md:flex-1">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="text-left md:text-center">
+<p class="font-bold text-on-surface">Order Placed</p>
+<p class="text-xs text-on-surface-variant font-medium">09:15 AM</p>
+</div>
+</div>
+<div class="relative z-10 flex items-start md:flex-col md:items-center gap-4 md:flex-1">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="text-left md:text-center">
+<p class="font-bold text-on-surface">Order Accepted</p>
+<p class="text-xs text-on-surface-variant font-medium">09:30 AM</p>
+</div>
+</div>
+<div class="relative z-10 flex items-start md:flex-col md:items-center gap-4 md:flex-1">
+<div class="w-10 h-10 -mt-1 md:-mt-1 rounded-full bg-primary flex items-center justify-center text-on-primary ring-4 ring-primary-fixed shadow-xl">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<div class="text-left md:text-center">
+<p class="font-bold text-primary">Out for Delivery</p>
+<p class="text-xs text-on-surface-variant font-medium">10:45 AM</p>
+</div>
+</div>
+<div class="relative z-10 flex items-start md:flex-col md:items-center gap-4 md:flex-1 opacity-40">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">home</span>
+</div>
+<div class="text-left md:text-center">
+<p class="font-bold text-on-surface">Delivered</p>
+<p class="text-xs text-on-surface-variant font-medium">Pending</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Shop & Summary -->
+<aside class="lg:col-span-4 space-y-6">
+<!-- Shop Details Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/15 shadow-sm">
+<h3 class="text-sm font-bold uppercase tracking-widest text-on-surface-variant mb-4">Supplier Information</h3>
+<div class="flex items-center gap-4 mb-6">
+<img class="w-16 h-16 rounded-lg object-cover" data-alt="Exterior of a clean, modern agricultural supply store named Kisan Seva Kendra with stacks of fertilizer bags in the background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8OhK6zk5igGLExyIqxXMw56cOF0to9ZtUgW9RexsqW2Vdzdfk42_ID9H1I5ahJ9jxYZNI-uqFrW3U6L_bsTwTKjJoNOsTEsU0kLKn-bw45GMpVs-HAPzHItAVwiGh38wxZCsMZCjmHpD-D8RrvIoIcIjRm_krVsE7soudxh2q3vCM-4SoSS1rmG1c_ns9dxeqsrojylQ9qFOjqFRDY-LyePhLXXtIjod6SysqZ-x5PbnBIbEUgt5jLSB0vK2UWg11Al3BDELVheiC"/>
+<div>
+<p class="text-xl font-bold text-primary">Kisan Seva Kendra</p>
+<p class="text-sm text-on-surface-variant">Authorized Dealer • 4.8 ★</p>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 rounded-full font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined">call</span>
+                        Contact Shop
+                    </button>
+</div>
+<!-- Order Summary Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/15 shadow-sm">
+<h3 class="text-sm font-bold uppercase tracking-widest text-on-surface-variant mb-6">Order Summary</h3>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="bg-surface-container-high px-2 py-1 rounded text-xs font-bold text-primary">2x</div>
+<div>
+<p class="font-bold text-on-surface leading-none mb-1">Urea 50kg</p>
+<p class="text-xs text-on-surface-variant">High Nitrogen Fertilizer</p>
+</div>
+</div>
+<p class="font-bold">₹2,400</p>
+</div>
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="bg-surface-container-high px-2 py-1 rounded text-xs font-bold text-primary">1x</div>
+<div>
+<p class="font-bold text-on-surface leading-none mb-1">NPK 19-19-19</p>
+<p class="text-xs text-on-surface-variant">Water Soluble 25kg</p>
+</div>
+</div>
+<p class="font-bold">₹1,850</p>
+</div>
+</div>
+<div class="pt-6 border-t border-outline-variant/30 space-y-2">
+<div class="flex justify-between text-on-surface-variant">
+<p>Subtotal</p>
+<p>₹4,250</p>
+</div>
+<div class="flex justify-between text-on-surface-variant">
+<p>Delivery Fee</p>
+<p>₹120</p>
+</div>
+<div class="flex justify-between text-2xl font-black text-primary pt-2">
+<p>Total</p>
+<p>₹4,370</p>
+</div>
+</div>
+</div>
+<!-- Support Action -->
+<div class="bg-tertiary-fixed text-on-tertiary-fixed p-6 rounded-xl flex items-center justify-between">
+<div>
+<p class="font-bold">Need assistance?</p>
+<p class="text-sm opacity-80">Our support is online</p>
+</div>
+<span class="material-symbols-outlined text-4xl">chat_bubble</span>
+</div>
+</aside>
+</div>
+</main>
+<!-- BottomNavBar Logic -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-2xl bg-stone-50/90 dark:bg-stone-950/90 backdrop-blur-2xl shadow-[0_-4px_24px_0_rgba(0,0,0,0.04)]">
+<div class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-2 pb-6">
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-600 px-5 py-2 hover:text-emerald-700 dark:hover:text-emerald-300" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-['Public_Sans'] text-[10px] font-semibold uppercase tracking-widest mt-1">Shop</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-emerald-900 dark:bg-emerald-500 text-stone-50 dark:text-stone-950 rounded-xl px-5 py-2 scale-105 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span class="font-['Public_Sans'] text-[10px] font-semibold uppercase tracking-widest mt-1">Track</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-600 px-5 py-2 hover:text-emerald-700 dark:hover:text-emerald-300" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span class="font-['Public_Sans'] text-[10px] font-semibold uppercase tracking-widest mt-1">Inbox</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-600 px-5 py-2 hover:text-emerald-700 dark:hover:text-emerald-300" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Public_Sans'] text-[10px] font-semibold uppercase tracking-widest mt-1">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

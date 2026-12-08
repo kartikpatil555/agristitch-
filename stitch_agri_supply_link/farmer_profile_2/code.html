@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Public+Sans:wght@100..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e1e3e4",
+                        "surface": "#f8f9fa",
+                        "outline": "#717973",
+                        "on-surface": "#191c1d",
+                        "secondary": "#7a5649",
+                        "on-tertiary-fixed": "#271900",
+                        "on-tertiary-container": "#d89b00",
+                        "tertiary": "#342300",
+                        "on-error-container": "#93000a",
+                        "primary": "#002d1c",
+                        "tertiary-fixed": "#ffdea9",
+                        "outline-variant": "#c1c8c2",
+                        "on-primary-container": "#76b394",
+                        "inverse-primary": "#95d4b3",
+                        "primary-fixed-dim": "#95d4b3",
+                        "surface-bright": "#f8f9fa",
+                        "secondary-container": "#fdcdbc",
+                        "on-tertiary": "#ffffff",
+                        "primary-container": "#00452e",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e1e3e4",
+                        "inverse-surface": "#2e3132",
+                        "background": "#f8f9fa",
+                        "tertiary-container": "#503700",
+                        "surface-tint": "#2c694e",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "surface-dim": "#d9dadb",
+                        "tertiary-fixed-dim": "#ffba27",
+                        "surface-container-high": "#e7e8e9",
+                        "on-tertiary-fixed-variant": "#5e4100",
+                        "secondary-fixed-dim": "#ebbcac",
+                        "surface-container-low": "#f3f4f5",
+                        "on-secondary-fixed-variant": "#603f33",
+                        "primary-fixed": "#b1f0ce",
+                        "on-primary-fixed-variant": "#0e5138",
+                        "on-secondary-fixed": "#2e150b",
+                        "on-surface-variant": "#414844",
+                        "on-primary-fixed": "#002114",
+                        "secondary-fixed": "#ffdbcf",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-container": "#edeeef",
+                        "on-secondary-container": "#795548",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body { font-family: 'Public Sans', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-emerald-950/80 backdrop-blur-xl shadow-2xl shadow-emerald-950/20 h-16 flex justify-between items-center px-6">
+<div class="text-xl font-bold tracking-tighter text-emerald-50 font-headline">AgriSetu</div>
+<div class="flex items-center gap-4">
+<button class="text-emerald-200/70 hover:bg-emerald-900/50 transition-colors p-2 rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="text-emerald-200/70 hover:bg-emerald-900/50 transition-colors p-2 rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</div>
+</nav>
+<main class="pt-24 px-4 max-w-5xl mx-auto space-y-8">
+<!-- Farmer Profile Header -->
+<header class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-6 flex flex-col md:flex-row gap-6 items-start md:items-center shadow-sm">
+<div class="relative">
+<img alt="Farmer Profile" class="w-32 h-32 rounded-lg object-cover" data-alt="portrait of a confident middle-aged Indian farmer with a warm smile, outdoor field setting with golden natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB25v_JYEMdsc2zUyxI5wOxWYtI3WDvCTv8MJlfU6kW8DCan6dxbT2ger3bbiL5Bnk81VCuDAPqb0bXNvaiW30qYBSPDQW3ZrVs2FiLg2vL0U2YwsDmr7SZKHlbc3kWtK6BH0KqsN7B8V8sI3DMkRFKgr5pgW_ag5BKVXGpY42SxfGiARwCiQHK_wbeRQfQUn1aqho8G3SQbvbgGauCnnmEeyw9nkLvftsO6v5_cSo8VguY4Dc7MEHKPA9VbCfCKGpnxGL_Hnwyt8Lq"/>
+<div class="absolute -bottom-2 -right-2 bg-emerald-900 text-white rounded-full p-1 border-4 border-white">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex-1 space-y-2">
+<div class="flex items-center gap-3">
+<h1 class="text-3xl font-extrabold tracking-tight text-primary">Rajesh Singh</h1>
+<span class="bg-primary/10 text-primary px-3 py-1 rounded-sm text-xs font-bold uppercase tracking-widest">Verified Account</span>
+</div>
+<div class="flex items-center text-on-surface-variant gap-1">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span class="font-medium">Phaltan, Maharashtra</span>
+</div>
+<div class="flex gap-6 mt-4 pt-4 border-t border-outline-variant/15">
+<div class="text-center md:text-left">
+<p class="text-xs font-bold uppercase text-on-surface-variant tracking-widest">Total Orders</p>
+<p class="text-2xl font-extrabold text-primary">24</p>
+</div>
+<div class="text-center md:text-left">
+<p class="text-xs font-bold uppercase text-on-surface-variant tracking-widest">Active Crops</p>
+<p class="text-2xl font-extrabold text-primary">3</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Bento Grid Section: Orders & Shops -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Section 1: Recent Orders (2/3 width on large) -->
+<section class="lg:col-span-2 space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-bold tracking-tight text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">receipt_long</span>
+                        Recent Orders
+                    </h2>
+<button class="text-sm font-bold text-on-surface-variant hover:text-primary transition-colors">View All</button>
+</div>
+<div class="space-y-3">
+<!-- Order Item: Urea -->
+<div class="group bg-surface-container-lowest p-4 rounded-xl flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">package</span>
+</div>
+<div>
+<h3 class="font-bold text-on-surface">Urea 50kg</h3>
+<span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Delivered</span>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-full text-sm font-bold active:scale-95 transition-transform">Re-order</button>
+</div>
+<!-- Order Item: NPK -->
+<div class="group bg-surface-container-lowest p-4 rounded-xl flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">manufacturing</span>
+</div>
+<div>
+<h3 class="font-bold text-on-surface">NPK 19:19:19</h3>
+<span class="text-xs font-bold text-tertiary-container bg-tertiary-fixed-dim/20 px-2 py-0.5 rounded">Processing</span>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-full text-sm font-bold active:scale-95 transition-transform">Re-order</button>
+</div>
+<!-- Order Item: DAP -->
+<div class="group bg-surface-container-lowest p-4 rounded-xl flex items-center justify-between hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">package</span>
+</div>
+<div>
+<h3 class="font-bold text-on-surface">DAP</h3>
+<span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">Delivered</span>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-full text-sm font-bold active:scale-95 transition-transform">Re-order</button>
+</div>
+</div>
+</section>
+<!-- Section 3: Preferred Shops (1/3 width on large) -->
+<section class="space-y-4">
+<h2 class="text-xl font-bold tracking-tight text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">storefront</span>
+                    Preferred Shops
+                </h2>
+<div class="space-y-4">
+<!-- Shop Card 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border-l-4 border-primary shadow-sm space-y-3">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-bold text-on-surface">Kisan Seva Kendra</h3>
+<div class="flex items-center text-tertiary-fixed-dim">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold ml-1 text-on-surface">4.8</span>
+</div>
+</div>
+<button class="text-primary hover:bg-primary/5 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">chat</span>
+</button>
+</div>
+<p class="text-xs text-on-surface-variant">Quality seeds and fertilizers, authorized dealer.</p>
+</div>
+<!-- Shop Card 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border-l-4 border-secondary shadow-sm space-y-3">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-bold text-on-surface">Agro Solutions Hub</h3>
+<div class="flex items-center text-tertiary-fixed-dim">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold ml-1 text-on-surface">4.5</span>
+</div>
+</div>
+<button class="text-primary hover:bg-primary/5 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined">chat</span>
+</button>
+</div>
+<p class="text-xs text-on-surface-variant">Modern farming equipment and expert consultancy.</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Section 2: Saved Farm Addresses -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-bold tracking-tight text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">map</span>
+                    Saved Farm Addresses
+                </h2>
+<button class="bg-primary/5 text-primary px-4 py-2 rounded-full text-sm font-bold hover:bg-primary/10 transition-colors">Add New Farm</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Address Card: Main Farm -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
+<div class="h-32 bg-surface-container-high overflow-hidden">
+<img alt="Map View Main Farm" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Satellite map view of rectangular green farm fields with irrigation paths and a small dirt road" data-location="Phaltan, Maharashtra" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVEoYbBWjtKW9_oNDq4nMB2Oks0JnyMQ26KgVpcAs4_wCdf5gjt1PZgpq0J9ZeMCpH1EtSW2Wm_vJ7RwSpy3bUVCX71pYoFNEUSxxSa8zDQdiqYvOrmZB4w4KKDNylrmx2b94xd-11_HfmskK_0uqE_LoVdsCt-tjVDHAao-uv3qIFCuGlC5eEaVLW1wHTL7HyCHvCOhwCcWfBSVve5JLEyHJ7khzA-656A9ip_0T_My4XWltCpZGbbX751djex12bibiV8F4Lw2v_"/>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex justify-between items-center">
+<h3 class="font-bold text-lg text-primary">Main Farm</h3>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">edit</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Survey No. 42, Near Canal Gate, North Phaltan, Maharashtra - 415523</p>
+<div class="flex gap-2 pt-2">
+<span class="text-[10px] font-bold uppercase tracking-tighter bg-surface-container-high px-2 py-1 rounded-sm text-on-surface-variant">Primary Site</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter bg-surface-container-high px-2 py-1 rounded-sm text-on-surface-variant">12 Acres</span>
+</div>
+</div>
+</div>
+<!-- Address Card: Warehouse -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
+<div class="h-32 bg-surface-container-high overflow-hidden">
+<img alt="Map View Warehouse" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Abstract aerial map view of an industrial area with modern warehouse structures and cargo loading zones" data-location="Phaltan City, Maharashtra" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCToiqC0-dgPMKa5j6cbJ5EGBPH7tDhll1p1YwN39ZadcpY6_EQaL01PaEERVo1W-_sjnT3V35COEjNdGT0-rESqo2A2iXoCcwDcrhkOYOE5HaXdQ5xakIF2leaZGLXr5xF-wEUr1RRuuX3wpNe7DaaT1GOp4W60sYvHbdlPtOva3Q-z5GXHS72M8yw_GeVm28Cb9i-gwmt_dECGvBBnluqKV8IO0MHgjlJlyxz5cSfO373iVjJheB_FdKMFIDB6d1rxl6TpiZ--LQ1"/>
+</div>
+<div class="p-4 space-y-2">
+<div class="flex justify-between items-center">
+<h3 class="font-bold text-lg text-primary">Warehouse</h3>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">edit</span>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Shop 12, APMC Market, Phaltan Town, Maharashtra - 415523</p>
+<div class="flex gap-2 pt-2">
+<span class="text-[10px] font-bold uppercase tracking-tighter bg-surface-container-high px-2 py-1 rounded-sm text-on-surface-variant">Storage Only</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white/80 dark:bg-emerald-950/90 backdrop-blur-xl shadow-[0_-8px_32px_rgba(0,0,0,0.06)] flex justify-around items-center px-4 pt-3 pb-8 rounded-t-3xl">
+<div class="flex flex-col items-center justify-center text-emerald-800/60 dark:text-emerald-200/60 px-5 py-2 hover:text-emerald-900 dark:hover:text-white active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined">potted_plant</span>
+<span class="font-headline text-[11px] font-semibold uppercase tracking-wider mt-1">Field</span>
+</div>
+<div class="flex flex-col items-center justify-center text-emerald-800/60 dark:text-emerald-200/60 px-5 py-2 hover:text-emerald-900 dark:hover:text-white active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-headline text-[11px] font-semibold uppercase tracking-wider mt-1">Market</span>
+</div>
+<div class="flex flex-col items-center justify-center text-emerald-800/60 dark:text-emerald-200/60 px-5 py-2 hover:text-emerald-900 dark:hover:text-white active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-headline text-[11px] font-semibold uppercase tracking-wider mt-1">Orders</span>
+</div>
+<!-- Active Tab: Profile -->
+<div class="flex flex-col items-center justify-center bg-emerald-900 dark:bg-emerald-100 text-emerald-50 dark:text-emerald-950 rounded-2xl px-5 py-2 active:scale-90 transition-transform duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-headline text-[11px] font-semibold uppercase tracking-wider mt-1">Profile</span>
+</div>
+</nav>
+</body></html>

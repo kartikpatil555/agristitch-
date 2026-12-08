@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriSetu - Inventory Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Public_Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#503700",
+                        "on-surface": "#191c1d",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#ffdea9",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-dim": "#d9dadb",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary-fixed": "#2e150b",
+                        "on-primary-container": "#76b394",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#2c694e",
+                        "secondary-fixed-dim": "#ebbcac",
+                        "secondary-fixed": "#ffdbcf",
+                        "inverse-on-surface": "#f0f1f2",
+                        "primary": "#002d1c",
+                        "outline-variant": "#c1c8c2",
+                        "on-secondary-container": "#795548",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "secondary-container": "#fdcdbc",
+                        "secondary": "#7a5649",
+                        "on-surface-variant": "#414844",
+                        "surface-container-low": "#f3f4f5",
+                        "on-tertiary": "#ffffff",
+                        "background": "#f8f9fa",
+                        "outline": "#717973",
+                        "on-tertiary-fixed": "#271900",
+                        "tertiary-fixed-dim": "#ffba27",
+                        "primary-fixed": "#b1f0ce",
+                        "on-secondary-fixed-variant": "#603f33",
+                        "primary-fixed-dim": "#95d4b3",
+                        "on-tertiary-container": "#d89b00",
+                        "surface": "#f8f9fa",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#00452e",
+                        "on-tertiary-fixed-variant": "#5e4100",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#95d4b3",
+                        "surface-bright": "#f8f9fa",
+                        "on-error": "#ffffff",
+                        "tertiary": "#342300",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary-fixed-variant": "#0e5138",
+                        "on-primary-fixed": "#002114",
+                        "on-background": "#191c1d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "1rem",
+                        "xl": "1.25rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-emerald-950/80 backdrop-blur-xl shadow-sm dark:shadow-none flex justify-between items-center px-6 py-3">
+<div class="flex items-center gap-4">
+<span class="text-xl font-black text-emerald-900 dark:text-emerald-50 tracking-tight font-headline">The Digital Agrarian</span>
+<div class="hidden md:flex ml-8 gap-6">
+<a class="text-emerald-900 dark:text-emerald-50 font-bold border-b-2 border-emerald-900 pb-1" href="#">Inventory</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-emerald-700 transition-colors pb-1" href="#">Orders</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-emerald-700 transition-colors pb-1" href="#">Analytics</a>
+</div>
+</div>
+<div class="flex items-center gap-5">
+<div class="hidden sm:flex items-center bg-surface-container-low px-3 py-1.5 rounded-full border border-outline-variant/10">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm placeholder:text-slate-400 w-48" placeholder="Search supplies..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-emerald-900 dark:text-emerald-50 cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-emerald-900 dark:text-emerald-50 cursor-pointer">storefront</span>
+<img alt="Shopkeeper profile avatar" class="w-8 h-8 rounded-full border-2 border-emerald-100 shadow-sm" data-alt="portrait of a professional shopkeeper in a modern retail setting with natural lighting and soft focus background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDLTL7aUKgLkIHE_Ef3jUc25pBnkLWJeKeYKlAVIKihgW9O3FPU_JkwEFNYH3V86_WWt2AnPmj4RznlQK_VVbBpnpg8AlN745J61eSnIrRjsJYQiBS8NOXM60RfOzl515uJ6U5eIFQbQBRR07gnn4dVC_iXoKtvanYw6ob14N_9SkVdiZyW87SWzYDAY1wyu3rk0t1PMl2d5-qjLhQPG3w9c-IZ7bUVT17IEkU8GhHlyCiqico9uNCB6XRmIkHEMFIHLusN0LisV_QK"/>
+</div>
+</div>
+</nav>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden lg:flex fixed left-0 top-0 h-full w-64 bg-slate-50 dark:bg-slate-900 pt-20 pb-6 px-4 flex-col z-40">
+<div class="flex flex-col gap-1 mb-8 px-2">
+<span class="text-lg font-bold text-emerald-950 dark:text-emerald-100 font-headline">GreenField Supplies</span>
+<span class="text-xs font-semibold text-slate-500 uppercase tracking-widest">Shop Manager</span>
+</div>
+<div class="flex flex-col gap-1 flex-grow">
+<!-- Active State: Inventory -->
+<a class="flex items-center gap-3 px-4 py-3 text-emerald-900 dark:text-emerald-50 bg-emerald-100/50 dark:bg-emerald-800/30 rounded-lg translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-semibold text-sm">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 transition-all" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="font-semibold text-sm">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 transition-all" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-semibold text-sm">Analytics</span>
+</a>
+</div>
+<button class="mb-8 w-full py-3 px-4 bg-primary text-on-primary rounded-full font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-900/10 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg">add</span>
+            Add New Product
+        </button>
+<div class="flex flex-col gap-1 border-t border-outline-variant/10 pt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-semibold text-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-semibold text-sm">Support</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="lg:ml-64 pt-24 px-6 pb-12">
+<!-- Low Stock Alerts -->
+<div class="mb-8 overflow-hidden rounded-xl bg-error-container/20 border border-error/10">
+<div class="px-6 py-4 flex items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<h3 class="font-bold text-on-error-container">Low Stock Alert</h3>
+<p class="text-sm text-on-error-container/80">3 items are below the safety threshold. Reorder soon to maintain service.</p>
+</div>
+</div>
+<button class="text-sm font-bold text-error underline decoration-2 underline-offset-4">View All</button>
+</div>
+<div class="bg-error-container/10 px-6 py-3 flex gap-4 overflow-x-auto no-scrollbar">
+<div class="flex-shrink-0 flex items-center gap-2 bg-white rounded-full px-3 py-1 text-xs font-bold text-error shadow-sm border border-error/5">
+                    Urea 50kg (2 left)
+                </div>
+<div class="flex-shrink-0 flex items-center gap-2 bg-white rounded-full px-3 py-1 text-xs font-bold text-error shadow-sm border border-error/5">
+                    Organic Humus (5 left)
+                </div>
+<div class="flex-shrink-0 flex items-center gap-2 bg-white rounded-full px-3 py-1 text-xs font-bold text-error shadow-sm border border-error/5">
+                    Bayer Pesticide (1 left)
+                </div>
+</div>
+</div>
+<!-- Header & Primary Action -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
+<div>
+<h1 class="text-3xl font-extrabold text-primary tracking-tight font-headline">Inventory Management</h1>
+<p class="text-on-surface-variant font-medium mt-1">Manage your shop's stock, pricing, and availability.</p>
+</div>
+<button class="flex md:hidden w-full py-4 bg-primary text-on-primary rounded-full font-bold shadow-lg items-center justify-center gap-2">
+<span class="material-symbols-outlined">add_circle</span>
+                Add New Product
+            </button>
+</div>
+<!-- Search & Filter Bar -->
+<div class="bg-surface-container-low rounded-xl p-4 mb-8 flex flex-col md:flex-row gap-4 items-center">
+<div class="relative w-full md:flex-grow">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400">search</span>
+<input class="w-full bg-white border-none rounded-full py-3 pl-12 pr-6 shadow-sm focus:ring-2 focus:ring-primary/20 text-sm font-medium" placeholder="Search by name, SKU or brand..." type="text"/>
+</div>
+<div class="flex gap-2 w-full md:w-auto">
+<button class="bg-white px-5 py-3 rounded-full shadow-sm text-sm font-bold text-on-surface flex items-center gap-2 border border-outline-variant/10">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                    Category
+                </button>
+<button class="bg-white px-5 py-3 rounded-full shadow-sm text-sm font-bold text-on-surface flex items-center gap-2 border border-outline-variant/10">
+<span class="material-symbols-outlined text-lg">sort</span>
+                    Price
+                </button>
+</div>
+</div>
+<!-- Inventory List / Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden border border-outline-variant/5">
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead class="bg-surface-container-low/50">
+<tr>
+<th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-widest">Product Details</th>
+<th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-widest">Category</th>
+<th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-widest">Unit Price</th>
+<th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-widest">Quantity</th>
+<th class="px-6 py-4 text-left text-xs font-bold text-slate-500 uppercase tracking-widest">Status</th>
+<th class="px-6 py-4 text-right text-xs font-bold text-slate-500 uppercase tracking-widest">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Product 1 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<img alt="Product Thumbnail" class="w-12 h-12 rounded-lg object-cover bg-slate-100" data-alt="bag of professional industrial fertilizer with modern branding on a clean wood background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmx2T_I4X24eXX30hMaRfuL13Em8q02W62QfzqCCoVaFkqSj-X9IRLzcXAEAfRfCHAQgbaaw_HcQUZv0TNysCcdKGTbq8HwiOM05_H6aI9shiR5RSz6wjiE_qdfSyjLHhfxWwCJ4H_xRXUUnAk4Uv0UXrUHW19X8pozLnnHaMTFEyy1brthPE4mJ1W7c1i9j-Jz52_I9u40I6VVSpB91XDtZMQvBA0M_3QklSegtDt6T17mgdo0_aUhLsFLAbUK_t1Hydh8haLCVDJ"/>
+<div>
+<div class="font-bold text-primary">Urea 50kg</div>
+<div class="text-xs text-slate-500 font-medium tracking-tight">SKU: AG-UR-001</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-sm bg-emerald-100 text-emerald-900 text-[10px] font-black uppercase tracking-widest">Fertilizer</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-primary">₹1,240</span>
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-sm">edit</span></button>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm font-bold text-error">2 Bags</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-10 h-5 bg-emerald-900 rounded-full relative cursor-pointer shadow-inner">
+<div class="absolute right-0.5 top-0.5 w-4 h-4 bg-white rounded-full"></div>
+</div>
+<span class="text-xs font-bold text-emerald-900">In Stock</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 text-slate-400 hover:text-error transition-colors"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Product 2 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<img alt="Product Thumbnail" class="w-12 h-12 rounded-lg object-cover bg-slate-100" data-alt="large white sack of grain seeds with agricultural icons on a bright warehouse floor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0gRsS8_CSoVqAE8sOQKldPgGMZJDqEuIaEpMV_sJPJ8mw3lDvJZqiQxexJWYJLNc0eC9OG1C5ATmFdags25l5CJ4NosEZdbh3oUZ4Cr0BmoCNirb-37O-PIdtRUGQwMnWa3NwHrwkokw6nraN-RPmPptssb5b9szXvtgSI06XVo4dnnCzSUyFe2snO3WhDPViXI940AnodaGl1eScZE6U6vA5Mso9RfAofUKDPMkqImDHFNr8G8Y4trIozl-R4cUjmtmtVsQvMfB_"/>
+<div>
+<div class="font-bold text-primary">NPK 19:19:19</div>
+<div class="text-xs text-slate-500 font-medium tracking-tight">SKU: AG-NPK-042</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-sm bg-emerald-100 text-emerald-900 text-[10px] font-black uppercase tracking-widest">Fertilizer</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-primary">₹850</span>
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-sm">edit</span></button>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm font-bold text-on-surface">45 Bags</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-10 h-5 bg-emerald-900 rounded-full relative cursor-pointer shadow-inner">
+<div class="absolute right-0.5 top-0.5 w-4 h-4 bg-white rounded-full"></div>
+</div>
+<span class="text-xs font-bold text-emerald-900">In Stock</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 text-slate-400 hover:text-error transition-colors"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Product 3 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<img alt="Product Thumbnail" class="w-12 h-12 rounded-lg object-cover bg-slate-100" data-alt="modern container of crop protection pesticide with safety labels on a clean laboratory shelf" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA17Ie3hn8D767sL2rGOygzJ5YOj0b4KXPb6fnin16uYfoxHw5z_owrEBocV5dwByKT_9V4GgQGmJH916h6xigmpqzvfJZIWnxSUKZb_hEMIvBoYWZoBAn0Fplu_I7j0UiM_we2P1U9aAqQvHnrjrRg3IlBruUVvwSM27BPKEQGu_ZsrkeZHDhjoM862RorBYYAPBRDeODObezbEUfTGZ1B9Dy3k-S8mH8g7v41W4T0DDsxH97McEYPQhPB0mqTc7VFEO1e6UMPEKcM"/>
+<div>
+<div class="font-bold text-primary">Bayer Folicur</div>
+<div class="text-xs text-slate-500 font-medium tracking-tight">SKU: AG-PS-882</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-sm bg-orange-100 text-orange-900 text-[10px] font-black uppercase tracking-widest">Pesticide</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-primary">₹2,100</span>
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-sm">edit</span></button>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm font-bold text-error">1 Liter</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-10 h-5 bg-slate-300 rounded-full relative cursor-pointer">
+<div class="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full"></div>
+</div>
+<span class="text-xs font-bold text-slate-400">Out of Stock</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 text-slate-400 hover:text-error transition-colors"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Product 4 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-4">
+<img alt="Product Thumbnail" class="w-12 h-12 rounded-lg object-cover bg-slate-100" data-alt="macro close-up of high quality vegetable seeds in a glass jar with organic aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqessB2w5r_XknFSpot3KJg9u4fwMsc_32VGq2FM2K1xRjF1GHtEJxBxFudUL7688voLNSNJMRnjiwXdQ-6HXlv953Avb4MeWagFbG_bk2YK29HczHgySR-UEw4YN1U3m7cwHzsuAs_YDrLUndVCL7yIjUB1MiRv_81O7SHKNAx1p-uLk5xH661V0ZnayyBasn3WYt9oUqfBEszymBYVa624LC1fAGlOHVcKldjR1_JfYXFR6zeQgT278xQN3AT8ujdd6TE6AxgS-5"/>
+<div>
+<div class="font-bold text-primary">Hybrid Tomato Seeds</div>
+<div class="text-xs text-slate-500 font-medium tracking-tight">SKU: AG-SD-110</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-sm bg-blue-100 text-blue-900 text-[10px] font-black uppercase tracking-widest">Seeds</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-primary">₹450</span>
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-sm">edit</span></button>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm font-bold text-on-surface">120 Packets</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-10 h-5 bg-emerald-900 rounded-full relative cursor-pointer shadow-inner">
+<div class="absolute right-0.5 top-0.5 w-4 h-4 bg-white rounded-full"></div>
+</div>
+<span class="text-xs font-bold text-emerald-900">In Stock</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-2 text-slate-400 hover:text-error transition-colors"><span class="material-symbols-outlined">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Footer -->
+<div class="px-6 py-4 bg-surface-container-low/20 flex flex-col sm:flex-row justify-between items-center gap-4">
+<p class="text-xs font-semibold text-on-surface-variant">Showing 4 of 128 products</p>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-white border border-outline-variant/10 text-slate-400 hover:text-primary shadow-sm"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-primary text-on-primary font-bold text-xs">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-white border border-outline-variant/10 text-slate-600 font-bold text-xs hover:bg-slate-50">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-white border border-outline-variant/10 text-slate-600 font-bold text-xs hover:bg-slate-50">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-full bg-white border border-outline-variant/10 text-slate-400 hover:text-primary shadow-sm"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB for Mobile -->
+<button class="lg:hidden fixed bottom-6 right-6 w-14 h-14 bg-primary text-on-primary rounded-full shadow-2xl flex items-center justify-center z-50">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</body></html>

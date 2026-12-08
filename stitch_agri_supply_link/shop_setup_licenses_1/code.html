@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Terra Marketplace - Shop Registration</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700;800&amp;family=Public+Sans:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#271900",
+                        "on-primary-fixed": "#002114",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-fixed-variant": "#0e5138",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary-fixed-variant": "#5e4100",
+                        "primary-container": "#00452e",
+                        "inverse-surface": "#2e3132",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#e1e3e4",
+                        "tertiary": "#342300",
+                        "surface-tint": "#2c694e",
+                        "on-tertiary-container": "#d89b00",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f3f4f5",
+                        "inverse-primary": "#95d4b3",
+                        "secondary-fixed": "#ffdbcf",
+                        "on-primary-container": "#76b394",
+                        "on-surface": "#191c1d",
+                        "outline-variant": "#c1c8c2",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "primary-fixed": "#b1f0ce",
+                        "outline": "#717973",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9fa",
+                        "surface": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "tertiary-container": "#503700",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdea9",
+                        "on-secondary-fixed-variant": "#603f33",
+                        "secondary-container": "#fdcdbc",
+                        "primary": "#002d1c",
+                        "primary-fixed-dim": "#95d4b3",
+                        "tertiary-fixed-dim": "#ffba27",
+                        "surface-variant": "#e1e3e4",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary-fixed": "#2e150b",
+                        "on-secondary-container": "#795548",
+                        "on-surface-variant": "#414844",
+                        "inverse-on-surface": "#f0f1f2",
+                        "error": "#ba1a1a",
+                        "surface-container": "#edeeef",
+                        "secondary-fixed-dim": "#ebbcac",
+                        "secondary": "#7a5649"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "1rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-glass {
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-emerald-950/80 backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.06)]">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black text-emerald-900 dark:text-emerald-50 font-['Manrope'] tracking-tight">Terra Marketplace</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-emerald-700/60 dark:text-emerald-300/60 font-bold hover:bg-emerald-50/50 transition-colors px-3 py-1 rounded-lg" href="#">Home</a>
+<a class="text-emerald-900 dark:text-emerald-50 font-bold border-b-2 border-emerald-900 px-3 py-1" href="#">Shop Setup</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-emerald-900 p-2 hover:bg-emerald-50/50 rounded-full transition-colors active:scale-95 duration-200">help_outline</button>
+<button class="material-symbols-outlined text-emerald-900 p-2 hover:bg-emerald-50/50 rounded-full transition-colors active:scale-95 duration-200">account_circle</button>
+</div>
+</div>
+</header>
+<div class="flex pt-20 h-screen overflow-hidden">
+<!-- SideNavBar (Mobile hidden, Web visible) -->
+<aside class="hidden md:flex flex-col h-screen w-64 p-4 gap-2 bg-slate-50 dark:bg-slate-900 font-['Public_Sans'] text-sm">
+<div class="mb-6 px-3">
+<h2 class="font-['Manrope'] font-extrabold text-emerald-800 text-lg">Shop Setup</h2>
+<p class="text-slate-500 text-xs">Terra Digital Agrarian</p>
+</div>
+<nav class="flex flex-col gap-1">
+<div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 p-3 hover:text-emerald-700 transition-all cursor-pointer">
+<span class="material-symbols-outlined">storefront</span>
+<span>Business Info</span>
+</div>
+<!-- Active Tab: Licenses -->
+<div class="flex items-center gap-3 bg-white dark:bg-emerald-900 text-emerald-900 dark:text-emerald-50 rounded-lg p-3 shadow-sm active:opacity-80 transition-all cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fact_check</span>
+<span class="font-bold">Licenses</span>
+</div>
+<div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 p-3 hover:text-emerald-700 transition-all cursor-pointer">
+<span class="material-symbols-outlined">distance</span>
+<span>Location</span>
+</div>
+<div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 p-3 hover:text-emerald-700 transition-all cursor-pointer">
+<span class="material-symbols-outlined">verified</span>
+<span>Review</span>
+</div>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto bg-surface-container-low px-6 md:px-12 py-10">
+<div class="max-w-4xl mx-auto">
+<header class="mb-10">
+<h1 class="text-4xl font-['Manrope'] font-extrabold text-on-surface tracking-tight mb-2">License Verification</h1>
+<p class="text-on-surface-variant font-medium">To maintain agricultural safety standards, please upload valid selling licenses for fertilizers and pesticides.</p>
+</header>
+<!-- License Section: Fertilizer -->
+<section class="mb-12 bg-surface-container-lowest rounded-lg p-8 shadow-[0_8px_32px_rgba(0,0,0,0.02)] border border-outline-variant/10">
+<div class="flex items-start justify-between mb-8">
+<div>
+<h3 class="text-xl font-['Manrope'] font-bold text-primary mb-1">Fertilizer Retail License</h3>
+<p class="text-sm text-on-surface-variant">Issued by Regional Agricultural Authority</p>
+</div>
+<span class="bg-primary-fixed text-on-primary-fixed-variant px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Required</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-bold text-outline uppercase tracking-wider px-1">License Number</label>
+<input class="w-full bg-surface-container-high border-none rounded-lg p-4 focus:ring-2 focus:ring-primary transition-all text-on-surface font-semibold placeholder:text-outline-variant" placeholder="FERT-2024-XXXX" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-bold text-outline uppercase tracking-wider px-1">Expiry Date</label>
+<input class="w-full bg-surface-container-high border-none rounded-lg p-4 focus:ring-2 focus:ring-primary transition-all text-on-surface font-semibold" type="date"/>
+</div>
+</div>
+<!-- Upload State: SUCCESS -->
+<div class="relative group cursor-pointer overflow-hidden rounded-xl border-2 border-dashed border-primary/20 bg-primary-fixed/10 p-6 flex flex-col items-center justify-center transition-all hover:bg-primary-fixed/20">
+<div class="flex flex-col items-center gap-2">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white mb-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<span class="font-bold text-primary">License_Fertilizer_2024.pdf</span>
+<span class="text-xs text-on-primary-container">Uploaded successfully • 2.4 MB</span>
+</div>
+<button class="mt-4 text-xs font-bold text-primary hover:underline">Replace File</button>
+</div>
+</section>
+<!-- License Section: Pesticide -->
+<section class="mb-12 bg-surface-container-lowest rounded-lg p-8 shadow-[0_8px_32px_rgba(0,0,0,0.02)] border border-outline-variant/10">
+<div class="flex items-start justify-between mb-8">
+<div>
+<h3 class="text-xl font-['Manrope'] font-bold text-primary mb-1">Pesticide Distribution Permit</h3>
+<p class="text-sm text-on-surface-variant">Class A/B Distribution Certification</p>
+</div>
+<span class="bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">Optional</span>
+</div>
+<!-- Upload State: UPLOADING -->
+<div class="mb-8 p-6 rounded-xl border border-outline-variant/30 bg-surface-container-low flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary animate-pulse">cloud_upload</span>
+<span class="font-semibold text-on-surface">Pesticide_Auth_Draft.png</span>
+</div>
+<span class="text-xs font-bold text-primary">85%</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%] rounded-full"></div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-1.5 opacity-50">
+<label class="text-xs font-bold text-outline uppercase tracking-wider px-1">Permit Number</label>
+<input class="w-full bg-surface-container-high border-none rounded-lg p-4 cursor-not-allowed" disabled="" placeholder="PEST-XXXX" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5 opacity-50">
+<label class="text-xs font-bold text-outline uppercase tracking-wider px-1">Valid Until</label>
+<input class="w-full bg-surface-container-high border-none rounded-lg p-4 cursor-not-allowed" disabled="" type="date"/>
+</div>
+</div>
+</section>
+<!-- License Section: Seed (Empty State) -->
+<section class="mb-24 bg-surface-container-lowest rounded-lg p-8 shadow-[0_8px_32px_rgba(0,0,0,0.02)] border border-outline-variant/10">
+<div class="flex items-start justify-between mb-8">
+<div>
+<h3 class="text-xl font-['Manrope'] font-bold text-primary mb-1">Seed Merchant License</h3>
+<p class="text-sm text-on-surface-variant">Certification for certified seed redistribution</p>
+</div>
+</div>
+<!-- Upload State: EMPTY -->
+<div class="group relative cursor-pointer rounded-xl border-2 border-dashed border-outline-variant/50 p-12 flex flex-col items-center justify-center transition-all hover:border-primary/50 hover:bg-emerald-50/10">
+<span class="material-symbols-outlined text-4xl text-outline-variant group-hover:text-primary mb-4 transition-colors">upload_file</span>
+<div class="text-center">
+<p class="font-bold text-on-surface">Drag and drop file here</p>
+<p class="text-xs text-on-surface-variant mt-1">PDF, JPG, or PNG up to 10MB</p>
+</div>
+<button class="mt-6 px-6 py-2 bg-primary text-on-primary rounded-full font-bold text-sm hover:opacity-90 active:scale-95 transition-all">Browse Files</button>
+</div>
+</section>
+<!-- Navigation Controls -->
+<div class="flex justify-between items-center mb-10">
+<button class="flex items-center gap-2 text-primary font-bold hover:gap-3 transition-all">
+<span class="material-symbols-outlined">arrow_back</span>
+                        Back to Business Info
+                    </button>
+<button class="px-12 py-4 bg-primary text-on-primary rounded-full font-extrabold text-lg shadow-xl shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+                        Continue to Location
+                    </button>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 pb-safe bg-white/90 dark:bg-slate-900/90 backdrop-blur-lg rounded-t-2xl shadow-[0_-4px_24px_rgba(0,0,0,0.04)] z-50">
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 scale-110 transition-transform duration-300 ease-out">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="font-['Public_Sans'] text-[10px] uppercase tracking-widest font-bold">Info</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-emerald-900 dark:bg-emerald-100 text-white dark:text-emerald-900 rounded-full w-12 h-12 mb-1 scale-110 transition-transform duration-300 ease-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">gavel</span>
+<span class="font-['Public_Sans'] text-[8px] uppercase tracking-widest font-bold">Legal</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined">map</span>
+<span class="font-['Public_Sans'] text-[10px] uppercase tracking-widest font-bold">Map</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500">
+<span class="material-symbols-outlined">check_circle</span>
+<span class="font-['Public_Sans'] text-[10px] uppercase tracking-widest font-bold">Finish</span>
+</div>
+</nav>
+</body></html>

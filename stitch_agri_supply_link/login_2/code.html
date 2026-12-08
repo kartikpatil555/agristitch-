@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | AgriSetu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;700;800&amp;family=Public+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed": "#2e150b",
+                    "on-primary-fixed": "#002114",
+                    "on-background": "#191c1d",
+                    "surface-dim": "#d9dadb",
+                    "on-surface-variant": "#414844",
+                    "on-error": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "on-secondary-fixed-variant": "#603f33",
+                    "secondary-fixed": "#ffdbcf",
+                    "background": "#f8f9fa",
+                    "on-tertiary-fixed": "#271900",
+                    "on-error-container": "#93000a",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#342300",
+                    "error": "#ba1a1a",
+                    "secondary": "#7a5649",
+                    "on-tertiary-fixed-variant": "#5e4100",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-container": "#76b394",
+                    "primary-container": "#00452e",
+                    "on-primary-fixed-variant": "#0e5138",
+                    "inverse-primary": "#95d4b3",
+                    "surface": "#f8f9fa",
+                    "tertiary-container": "#503700",
+                    "surface-container": "#edeeef",
+                    "tertiary-fixed": "#ffdea9",
+                    "on-tertiary-container": "#d89b00",
+                    "primary": "#002d1c",
+                    "inverse-on-surface": "#f0f1f2",
+                    "secondary-container": "#fdcdbc",
+                    "outline": "#717973",
+                    "inverse-surface": "#2e3132",
+                    "surface-bright": "#f8f9fa",
+                    "secondary-fixed-dim": "#ebbcac",
+                    "primary-fixed-dim": "#95d4b3",
+                    "surface-variant": "#e1e3e4",
+                    "on-surface": "#191c1d",
+                    "surface-tint": "#2c694e",
+                    "outline-variant": "#c1c8c2",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-secondary-container": "#795548",
+                    "on-secondary": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffba27",
+                    "surface-container-low": "#f3f4f5",
+                    "primary-fixed": "#b1f0ce"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "1rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Public Sans"],
+                    "label": ["Public Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.bg-login-texture {
+    background-image: linear-gradient(135deg, rgba(0, 45, 28, 0.03) 0%, rgba(253, 205, 188, 0.05) 100%), url(https://lh3.googleusercontent.com/aida-public/AB6AXuArsImSX6PmrTlTgRAhRChRzznZMHUs5Y4yhFk8SXBu2fic5AACPDh0-vxhu5_OaeAA0JmjkeDQ9X0IWSgktmjfxUr3Ll4b-6cm65WbjmSWbJDKcQsEC0SqRV8pqbf74NpoPhMDim07V8RCa-J08NMybW71jhKT6lXiZ9FTCVoD8kS9tCWRfUWmJdPRnc3QcCHUGtC6plmebtxkYKEYtFqmSNjPjO1gi7vg9kUquJ4j0ppn_qy6_wGdP7tTXHanlbugefCE2mr5SVRB);
+    background-size: cover;
+    background-position: center
+    }
+.editorial-shadow {
+    box-shadow: 0 32px 64px -12px rgba(25, 28, 29, 0.06)
+    }</style>
+</head>
+<body class="bg-background font-body text-on-surface min-h-screen flex flex-col">
+<main class="flex-grow flex items-center justify-center p-6 relative overflow-hidden bg-login-texture" data-alt="Wide angle view of a lush green agricultural landscape under a soft morning mist with subtle golden hour sunlight filtering through.">
+<div class="absolute inset-0 bg-surface/40 backdrop-blur-sm"></div>
+<div class="relative w-full max-w-md z-10">
+<div class="bg-surface-container-lowest editorial-shadow rounded-xl p-8 md:p-12 border border-outline-variant/10">
+<header class="text-center mb-10">
+<div class="inline-flex items-center justify-center w-16 h-16 bg-primary-container rounded-full mb-6">
+<span class="material-symbols-outlined text-primary-fixed text-3xl" style="font-variation-settings: 'FILL' 1;">agriculture</span>
+</div>
+<h1 class="font-headline text-3xl font-extrabold tracking-tighter text-primary mb-2">AgriSetu</h1>
+<p class="font-headline text-xl font-medium text-on-surface-variant">Welcome Back</p>
+</header>
+<form class="space-y-8">
+<div class="space-y-4">
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant font-semibold text-center mb-4">Select Your Role</p>
+<div class="grid grid-cols-2 gap-4">
+<label class="cursor-pointer group">
+<input checked="" class="peer sr-only" name="role" type="radio" value="farmer"/>
+<div class="flex flex-col items-center p-4 rounded-lg bg-surface-container-low border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-fixed-dim/10 transition-all duration-200 group-hover:bg-surface-container">
+<span class="material-symbols-outlined text-on-surface-variant mb-2 group-hover:scale-110 transition-transform">potted_plant</span>
+<span class="font-label text-sm font-bold text-on-surface">Farmer</span>
+</div>
+</label>
+<label class="cursor-pointer group">
+<input class="peer sr-only" name="role" type="radio" value="shopkeeper"/>
+<div class="flex flex-col items-center p-4 rounded-lg bg-surface-container-low border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-fixed-dim/10 transition-all duration-200 group-hover:bg-surface-container">
+<span class="material-symbols-outlined text-on-surface-variant mb-2 group-hover:scale-110 transition-transform">storefront</span>
+<span class="font-label text-sm font-bold text-on-surface">Shopkeeper</span>
+</div>
+</label>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block font-label text-sm font-semibold text-on-surface-variant px-1" for="phone">Phone Number</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
+<span class="text-on-surface-variant font-medium border-r border-outline-variant/30 pr-3">+91</span>
+</div>
+<input class="w-full pl-16 pr-4 py-4 bg-surface-container-high border-none rounded-lg focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all placeholder:text-outline-variant font-medium text-lg" id="phone" name="phone" placeholder="98765 43210" required="" type="tel"/>
+</div>
+<p class="text-[10px] text-on-surface-variant/70 italic px-1">We'll send a 6-digit OTP to verify your account.</p>
+</div>
+<button class="w-full py-4 px-6 bg-primary text-on-primary font-headline font-bold rounded-full shadow-lg hover:shadow-xl hover:translate-y-[-2px] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2" type="submit">
+<span>Get OTP</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</form>
+<div class="mt-10 text-center">
+<p class="font-label text-sm text-on-surface-variant">
+                        New to AgriSetu? 
+                        <a class="font-bold text-primary hover:underline decoration-tertiary-fixed-dim decoration-2 underline-offset-4 transition-all" href="#">Create an account</a>
+</p>
+</div>
+</div>
+<div class="mt-8 flex justify-center gap-6">
+<div class="flex items-center gap-2 text-on-surface-variant/60">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+<span class="text-xs font-medium">Secure Login</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant/60">
+<span class="material-symbols-outlined text-sm">language</span>
+<span class="text-xs font-medium">हिन्दी / English</span>
+</div>
+</div>
+</div>
+</main>
+<footer class="w-full border-t border-stone-200/50 dark:border-stone-800/50 bg-stone-50 dark:bg-stone-950">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-12 gap-6 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-emerald-900" style="font-variation-settings: 'FILL' 1;">eco</span>
+<span class="font-public-sans text-xs uppercase tracking-widest text-emerald-900 font-bold">© 2024 AgriSetu. Cultivating Digital Growth.</span>
+</div>
+<div class="flex gap-8">
+<a class="font-public-sans text-xs uppercase tracking-widest text-stone-400 hover:text-emerald-600 transition-colors" href="#">Terms of Service</a>
+<a class="font-public-sans text-xs uppercase tracking-widest text-stone-400 hover:text-emerald-600 transition-colors" href="#">Privacy Policy</a>
+<a class="font-public-sans text-xs uppercase tracking-widest text-stone-400 hover:text-emerald-600 transition-colors" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+</body></html>
